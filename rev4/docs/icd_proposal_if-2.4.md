@@ -155,11 +155,13 @@ Details, replacing IF-2.2's bullets (**PROPOSED** unless marked):
   - 10 mm to the control board, 1 mm to the east wall;
   - the corridor under the former arm (y 127-147) is no longer needed.
 
-  **PROPOSED**; the wall's inner face (assumed x 678, 2 mm wall) is **OPEN** (to measure).
+  **PROPOSED**. East wall 2 mm thick, inner face x 678 ([USER] 2026-11-27); it has no holes yet, so the HV
+  supplies set them.
 - **12.1a chassis work list:** **withdraw** rev 3's eight countersunk plate holes, the two aluminium bars and
   the rev 3 standoff holes. **Add:**
   - four M3 holes (tapped, or clearance with a nut) in the **east side wall** for the TO-220 tabs at chassis
-    y **52, 66, 100, 114**; the height on the wall comes from the board height (**OPEN**);
+    y **52, 66, 100, 114**, centres about **34 mm below the plate's top face** (an estimate from the standoff
+    length and the TO-220 outline, to be confirmed before drilling);
   - each tab mounts insulated: pad or washer plus a shoulder bush; the tabs are live;
   - new plate holes for the standoffs at **(566, 43), (566, 123), (668, 42.5)** non-plated, and **H101
     (630.5, 113.5)** plated (the fault / RF network's chassis bond).
@@ -190,7 +192,8 @@ Details, replacing IF-2.2's bullets (**PROPOSED** unless marked):
 
 - **Withdraw** "Proposed IF-2.3 on W17, 2026-11-25" (superseded by IF-2.4).
 - HV supplies, **OPEN**:
-  - the east wall's inner face and thickness, and the TO-220 hole heights on the wall (measure);
+  - the TO-220 hole height on the wall (about 34 mm below the plate top, estimate; confirm with the device
+    outline and the standoff length);
   - firmware trip levels;
   - the ADC SCLK rate over the isolators (O7: 10 MHz plain, faster with the returned clock if the slow
     channels are wanted every period).

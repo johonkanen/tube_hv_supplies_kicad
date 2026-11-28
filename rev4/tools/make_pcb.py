@@ -9,7 +9,7 @@ the front panel's inner face to the rear). KiCad x = chassis x - 525, KiCad y = 
 hangs below the plate: KiCad's F side faces DOWN (through-hole parts, TO-220s, films, tabs, J1); B faces the plate
 (SMD). Seen in KiCad you look at the board from below, front panel at the top, x to the right = chassis x.
 Board x 562-677, y 39-127 (PLAN D10, mechanical/floorplan.py). TO-220 leads at x 674.5: tab face 677.65, a 0.3 mm
-insulating pad to the east wall's inner face at 678 (assumed, PLAN O1).
+insulating pad to the east wall's inner face at 678 (2 mm wall, user 2026-11-27; PLAN O1).
 
 Placement: PADS (two pads of a part on two chassis points; side mirror and rotation follow), AT (footprint origin
 and rotation), GROUPS (small SMD packed by connectivity into zones, nearest free spot to the pads they share a
@@ -691,7 +691,7 @@ def notes(board, fps):
     C = pcbnew.Cmts_User
     note(board, "HV SUPPLIES rev 4: KiCad = chassis - (525, 30); F faces DOWN, B faces the plate", BX0, BY0 - 3.0, 1.2)
     seg(board, WALL_X, BY0 - 2, WALL_X, BY1 + 2, C, 0.3)
-    note(board, "east wall inner face (assumed x 678)", WALL_X + 0.8, BY0 + 2, 1.0, C)
+    note(board, "east wall inner face x 678 (2 mm wall)", WALL_X + 0.8, BY0 + 2, 1.0, C)
     # insulated receptacles hanging from the tabs (plan outline 8 x 7 mm)
     for ref in ("J101", "J102", "J103", "J201", "J202"):
         f = fps[ref]

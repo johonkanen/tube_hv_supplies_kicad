@@ -109,7 +109,7 @@ Fewer isolator channels than IF-2.2 (9 forward / 10 back). The pad numbers come 
 
 `mechanical/floorplan.py` → `mechanical/floorplan.png` (chassis mm, seen from above). Board **x 562-677,
 y 39-127 (115 x 88 mm, 101 cm²)**, 10 mm east of the control board, 1 mm from the east wall's inner face
-(assumed x 678: 680 plate, 2 mm wall; to be measured). With filter variant D (O4) the big parts' bounding
+(x 678: 680 plate edge, wall 2 mm thick per the user 2026-11-27). With filter variant D (O4) the big parts' bounding
 boxes take **57 %** of the board (39 % with the v2-like filter), no overlaps, four M3 standoff positions clear.
 Film sizes: 10 µF / 500 V Vishay MKP1848C61050JK2 32 x 18 mm (27.5 mm pitch, 28 mm tall); first stage 5 µF / 500 V
 MKP1848C55050JK2 32 x 11 x 21 mm (section 9); 100 µH Bourns SRR1260 12.5 x 12.5 mm SMD.
@@ -131,7 +131,7 @@ MKP1848C55050JK2 32 x 11 x 21 mm (section 9); 100 µH Bourns SRR1260 12.5 x 12.5
 
 | # | Item | Lean |
 |---|---|---|
-| O1 | Chassis fit of the board (section 5) with the coordinating session; the east wall's inner face and thickness (measure); standoff positions | — |
+| O1 | Chassis fit of the board (section 5) with the coordinating session; standoff positions. **East wall (user, 2026-11-27): 2 mm thick, no holes yet: the HV supplies set the four TO-220 holes** (y 52, 66, 100, 114; centre about 34 mm below the plate's top face, an ESTIMATE from 2 mm plate + 15 mm standoff + 1.6 mm board + ~3 mm lead shoulder + ~12.8 mm body-end to tab-hole centre; confirm with the IKP08N65F5 outline and the standoff length). Inner face x 678 if the wall's outer face is at the plate edge x 680 | — |
 | O2 | East-wall mounting details (D12): insulating washer and bush, creepage to the wall, the device height below the board against the wall, lead length to the gate drivers. **Loss check done** (`sim/losses.py`, `sim/losses_results.md`; datasheet values from rev3's swmodel.py, energies extrapolated below 2 A): worst device QH1 (bridge 1 high side, about 75 % turn-on loss from diode Qrr x Vin) **1.8-2.1 W at the average load, 3.0 W (3.5 W pessimistic) / Tj 96-98 °C sustained worst case** with an 85 °C wall and 1.5 K/W case-wall; Tj ≤ 125 °C up to about 8 K/W, so any ordinary insulating pad works and the wall temperature decides Tj. The wall takes 4-5 W at most; board total 4.3-6.8 W. The toroids are hottest at 150-300 V (1.0-1.3 W, mostly core loss, an estimate ±50 %; 95-102 °C in 70 °C air). +12 V gate drive about 14 mA (17 mA with 1 nF G-E caps) of the 25 mA budget. Bleeders: choose deliberately (220 kΩ x 2 would be 1.4 W). No change to the gate resistors, device or frequency | — |
 | O3 | ~~Gate drive from the link's 12 V~~ closed by D18 (15.1 V boost) | — |
 | O4 | Filter values. **First check done** (`sim/ripple.py`, `sim/ripple_results.md`): the second stage's attenuation at 50 kHz is set by the output capacitor's impedance against L2, so electrolytic ESR dominates. v2-like values (33 µH / 47 µF el) give 4-20 mV p-p typical but up to 175 mV with cold ESR (R8 met, the proposed 20 mV not). **Candidate D:** first stage 47 µF el + 4.7 µF film; L2 100 µH; output 10 µF film + damping leg 22 µF el + 2.2 Ω: **≤ 3.3 mV typ, ≤ 5.2 mV cold** at every point, second resonance 4.4-4.9 kHz at 2.5-2.8 Ω. The first resonance (2 mH with the first-stage C, about 390 Hz, 23-27 Ω open loop) must be damped by the loop with the I_C measurement. Still to check: the toroid's inductance under DC bias, the 100 µH part (current, insulation), film / electrolytic ripple ratings, the loop | candidate D |
@@ -206,7 +206,7 @@ project rules, summary); `rev4/tools/render.sh BOARD OUTDIR [DPI] [window]` (PNG
   rev4 nets; HV to standoffs only for H10x (not the toroid tie slots); TO-220 lead pads narrowed to 1.6 x 2.4 mm
   (0.94 mm between leads, A6 0.8 mm); TO-220 pads 1.0 mm to the east edge (the air gap to the wall, ≥ 2.5 mm, is
   what counts).
-- TO-220 lead row x 674.5 (tab face 677.65, 0.3 mm pad to the assumed wall at 678), front to rear QL2 Q204 (y 52),
+- TO-220 lead row x 674.5 (tab face 677.65, 0.3 mm pad to the wall's inner face at 678), front to rear QL2 Q204 (y 52),
   QH2 Q203 (66), QH1 Q201 (100), QL1 Q202 (114).
 - Changes against the floorplan: the 100 µH SRR1260s are on the plate face between the toroids, next to the
   toroids' UC pads; parts the floorplan lacked are placed: second B_P bulk C102 (east, between L101 and C104),

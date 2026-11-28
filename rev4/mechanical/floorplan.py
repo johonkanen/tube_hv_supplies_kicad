@@ -17,7 +17,7 @@ from matplotlib.patches import Circle, Rectangle
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 BOARD = (562.0, 39.0, 677.0, 127.0)      # x0, y0, x1, y1 (115 x 88 mm)
-WALL_X = 678.0                           # inner face of the east wall: ASSUMED (680 plate, 2 mm wall); measure
+WALL_X = 678.0                           # inner face of the east wall (680 plate edge, 2 mm wall: user 2026-11-27)
 HOLES = [(566.0, 43.0), (566.0, 123.0), (668.0, 42.5), (668.0, 123.5)]  # M3 standoffs, placeholders
 
 # neighbours (ICD 12.1 / rev3 layout sketch)
@@ -125,7 +125,7 @@ def main():
         ax.add_patch(Rectangle((x - 3.5, y - 4), 7, 8, color=COLORS["tab"], alpha=0.5))
         ax.text(x - 5, y, n, fontsize=6, ha="right", va="center")
     ax.axvline(WALL_X, color="k", lw=3)
-    ax.text(WALL_X + 0.8, 70, "east wall\n(inner face\nassumed x 678)", fontsize=7, va="center")
+    ax.text(WALL_X + 0.8, 70, "east wall\n(inner face\nx 678, 2 mm)", fontsize=7, va="center")
     ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, lw=2))
     ax.text(x0, y1 + 1.5, f"rev4 board {x1 - x0:.0f} x {y1 - y0:.0f} mm (x {x0:.0f}-{x1:.0f}, y {y0:.0f}-{y1:.0f})",
             fontsize=9, weight="bold")
