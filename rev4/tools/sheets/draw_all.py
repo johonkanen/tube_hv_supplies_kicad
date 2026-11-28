@@ -455,13 +455,13 @@ J1MAP = {k: "NC" for k in range(1, 41)}
 J1MAP.update({2: "GND", 4: "GND", 6: "GND", 11: "MUX_A0", 12: "MUX_A2", 13: "MUX_A1", 14: "ADC_SCK", 15: "ADC_CS",
               16: "ADC_SCK_RET", 17: "ADC_SDO1", 18: "GND", 19: "ADC_SDO2", 20: "GND", 22: "GND",
               29: "PWM_L1", 30: "PWM_L2", 31: "PWM_H1", 32: "PWM_H2", 33: "GND", 34: "GND", 35: "+3V3", 36: "+3V3",
-              37: "HV_PERMIT_STAT", 38: "HV_ENABLE", 39: "+12V", 40: "+12V"})
+              38: "HV_ENABLE", 39: "+12V", 40: "+12V"})
 
 
 def sheet05(d):
     d.text("05 J1 (W17-b, 2x20 1.27 mm), rev4 pad table PROPOSED (PLAN section 4): card -> HV PWM 29-32, HV_ENABLE 38, "
            "ADC_SCK 14, ADC_CS 15, MUX_A0 11, MUX_A1 13, MUX_A2 12 (was a back channel in IF-2.2); HV -> card ADC_SDO1 17, "
-           "ADC_SDO2 19, ADC_SCK_RET 16, HV_PERMIT_STAT 37. HV_PERMIT (W16) is reported only, it gates nothing (PLAN D3).",
+           "ADC_SDO2 19, ADC_SCK_RET 16. No HV_PERMIT / W16 on the HV board (PLAN D21): pad 37 N/C.",
            0, -1.0, 2)
     d.part("Conn_02x20_Odd_Even", "=J1", 0, 3, J1MAP, value="CONTROL 40-pin (W17-b, isolated on the control board)",
            mpn="Samtec SHF-120-01-L-D-TH", note="1.27 mm 2x20 shrouded THT header")
@@ -471,19 +471,6 @@ def sheet05(d):
     C(d, "C2", 3.8, 7, "+12V", "GND", "10u/25V", fp=FP_C1206)
     d.part("NetTie_2", "NT1", 3, 9, {1: "GND", 2: "PGND"}, value="GND to PGND (one tie, at the shunts)", mpn="")
     R(d, "R1", 5, 7, "HV_ENABLE", "GND", "10k", note="drivers off when the link is unplugged or the card is off")
-    # HV_PERMIT current loop (W16-b): opto input, status only
-    d.part("Conn_01x02", "J2", 5, 1, {1: "HVP_P", 2: "HVP_N"}, value="HV_PERMIT +/- (W16-b, twisted pair)",
-           mpn="Molex 22-27-2021")
-    d.part("D_TVS", "D1", 7, 1.5, {1: "HVP_P", 2: "HVP_N"}, value="SMAJ24CA", rot=90, mpn="SMAJ24CA")
-    R(d, "R2", 8, 0.5, "HVP_P", "HVP_A", "47", rot=0)
-    R(d, "R3", 9, 1.5, "HVP_A", "HVP_N", "680 (threshold ~2 mA)")
-    d.part("D", "D2", 10, 1.5, {1: "HVP_A", 2: "HVP_N"}, value="1N4148W (reverse)", rot=90, mpn="1N4148W")
-    d.part("TLP293", "U1", 12, 1, {1: "HVP_A", 2: "HVP_N", 3: "PERMIT_E", 4: "+3V3"}, value="TLP293 (CTR >= 50 %)")
-    R(d, "R4", 14, 2, "PERMIT_E", "GND", "10k")
-    R(d, "R5", 15, 1, "PERMIT_E", "PERMIT_F", "1k", rot=0)
-    C(d, "C3", 16, 2, "PERMIT_F", "GND", "10n")
-    d.part("74LVC1G17", "U2", 17.5, 1, {1: "NC", 2: "PERMIT_F", 3: "GND", 4: "HV_PERMIT_STAT", 5: "+3V3"}, value="74LVC1G17")
-    C(d, "C4", 19, 2, "+3V3", "GND", "100n")
 
 
 SHEETS = [("01_input_star.kicad_sch", sheet01), ("02_bridges.kicad_sch", sheet02),

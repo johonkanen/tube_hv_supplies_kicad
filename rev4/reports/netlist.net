@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/jari/dev/tube_hv_supplies_kicad/rev4/kicad/tube_hv_supplies_rev4.kicad_sch")
-		(date "2026-11-25T22:27:56")
+		(date "2026-11-28T18:49:59")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -246,7 +246,7 @@
 		)
 		(sheet
 			(number "6")
-			(name "/05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/")
+			(name "/05 J1 40-pin (W17), link supplies/")
 			(tstamps "/2343ef57-6e8b-5c50-bc8e-457ca9e96908/")
 			(title_block
 				(title "HV supplies rev 4 - J1 40-pin (W17), HV_PERMIT status (W16), link supplies")
@@ -13038,7 +13038,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies")
+				(value "05 J1 40-pin (W17), link supplies")
 			)
 			(property
 				(name "Sheetfile")
@@ -13053,7 +13053,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/")
+				(names "/05 J1 40-pin (W17), link supplies/")
 				(tstamps "/2343ef57-6e8b-5c50-bc8e-457ca9e96908/")
 			)
 			(tstamps "912c45c9-8bc9-52f1-8de1-7675abb600d3")
@@ -13092,7 +13092,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies")
+				(value "05 J1 40-pin (W17), link supplies")
 			)
 			(property
 				(name "Sheetfile")
@@ -13107,238 +13107,10 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/")
+				(names "/05 J1 40-pin (W17), link supplies/")
 				(tstamps "/2343ef57-6e8b-5c50-bc8e-457ca9e96908/")
 			)
 			(tstamps "fa5750c4-ae68-59d9-a414-a5a8615e0ce3")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C503")
-			(value "10n")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Unpolarized capacitor")
-			(fields
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Unpolarized capacitor")
-			)
-			(libsource
-				(lib "tube_hv_supplies_rev4")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Sheetname")
-				(value "05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies")
-			)
-			(property
-				(name "Sheetfile")
-				(value "05_interface.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/")
-				(tstamps "/2343ef57-6e8b-5c50-bc8e-457ca9e96908/")
-			)
-			(tstamps "e13763ba-6e43-5895-9e0b-e25ec672114b")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C504")
-			(value "100n")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Unpolarized capacitor")
-			(fields
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Unpolarized capacitor")
-			)
-			(libsource
-				(lib "tube_hv_supplies_rev4")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Sheetname")
-				(value "05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies")
-			)
-			(property
-				(name "Sheetfile")
-				(value "05_interface.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/")
-				(tstamps "/2343ef57-6e8b-5c50-bc8e-457ca9e96908/")
-			)
-			(tstamps "89ec6563-8904-5318-819b-b2f4accb9750")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "D501")
-			(value "SMAJ24CA")
-			(footprint "Diode_SMD:D_SMA")
-			(description "Bidirectional transient-voltage-suppression diode")
-			(fields
-				(field
-					(name "MPN") "SMAJ24CA")
-				(field
-					(name "Footprint") "Diode_SMD:D_SMA")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Bidirectional transient-voltage-suppression diode")
-			)
-			(libsource
-				(lib "tube_hv_supplies_rev4")
-				(part "D_TVS")
-				(description "Bidirectional transient-voltage-suppression diode")
-			)
-			(property
-				(name "MPN")
-				(value "SMAJ24CA")
-			)
-			(property
-				(name "Sheetname")
-				(value "05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies")
-			)
-			(property
-				(name "Sheetfile")
-				(value "05_interface.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "diode TVS thyrector")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "TO-???* *_Diode_* *SingleDiode* D_*")
-			)
-			(sheetpath
-				(names "/05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/")
-				(tstamps "/2343ef57-6e8b-5c50-bc8e-457ca9e96908/")
-			)
-			(tstamps "6ff5806d-3c9e-5562-a82b-655caac99ee4")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "D502")
-			(value "1N4148W (reverse)")
-			(footprint "Diode_SMD:D_SOD-123")
-			(description "Diode")
-			(fields
-				(field
-					(name "MPN") "1N4148W")
-				(field
-					(name "Footprint") "Diode_SMD:D_SOD-123")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Diode")
-			)
-			(libsource
-				(lib "tube_hv_supplies_rev4")
-				(part "D")
-				(description "Diode")
-			)
-			(property
-				(name "MPN")
-				(value "1N4148W")
-			)
-			(property
-				(name "Sheetname")
-				(value "05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies")
-			)
-			(property
-				(name "Sheetfile")
-				(value "05_interface.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "diode")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "TO-???* *_Diode_* *SingleDiode* D_*")
-			)
-			(sheetpath
-				(names "/05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/")
-				(tstamps "/2343ef57-6e8b-5c50-bc8e-457ca9e96908/")
-			)
-			(tstamps "48362e36-8f5f-57fc-a27c-ba0047542da3")
 			(units
 				(unit
 					(name "A")
@@ -13380,7 +13152,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies")
+				(value "05 J1 40-pin (W17), link supplies")
 			)
 			(property
 				(name "Sheetfile")
@@ -13395,7 +13167,7 @@
 				(value "Connector*:*_2x??_*")
 			)
 			(sheetpath
-				(names "/05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/")
+				(names "/05 J1 40-pin (W17), link supplies/")
 				(tstamps "/2343ef57-6e8b-5c50-bc8e-457ca9e96908/")
 			)
 			(tstamps "13f6bd91-7d58-5c74-b985-4c7aff79af46")
@@ -13528,66 +13300,6 @@
 			)
 		)
 		(comp
-			(ref "J501")
-			(value "HV_PERMIT +/- (W16-b, twisted pair)")
-			(footprint "Connector_Molex:Molex_KK-254_AE-6410-02A_1x02_P2.54mm_Vertical")
-			(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			(fields
-				(field
-					(name "MPN") "Molex 22-27-2021")
-				(field
-					(name "Footprint") "Connector_Molex:Molex_KK-254_AE-6410-02A_1x02_P2.54mm_Vertical")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(libsource
-				(lib "tube_hv_supplies_rev4")
-				(part "Conn_01x02")
-				(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(property
-				(name "MPN")
-				(value "Molex 22-27-2021")
-			)
-			(property
-				(name "Sheetname")
-				(value "05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies")
-			)
-			(property
-				(name "Sheetfile")
-				(value "05_interface.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "connector")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
-			)
-			(sheetpath
-				(names "/05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/")
-				(tstamps "/2343ef57-6e8b-5c50-bc8e-457ca9e96908/")
-			)
-			(tstamps "f00478dc-ea76-59c0-9cf5-943bb07d50e8")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
 			(ref "NT501")
 			(value "GND to PGND (one tie, at the shunts)")
 			(footprint "NetTie:NetTie-2_SMD_Pad0.5mm")
@@ -13608,7 +13320,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies")
+				(value "05 J1 40-pin (W17), link supplies")
 			)
 			(property
 				(name "Sheetfile")
@@ -13623,7 +13335,7 @@
 				(value "Net*Tie*")
 			)
 			(sheetpath
-				(names "/05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/")
+				(names "/05 J1 40-pin (W17), link supplies/")
 				(tstamps "/2343ef57-6e8b-5c50-bc8e-457ca9e96908/")
 			)
 			(tstamps "923581eb-f813-5ba0-a6b1-7d5b8f43b2cb")
@@ -13662,7 +13374,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies")
+				(value "05 J1 40-pin (W17), link supplies")
 			)
 			(property
 				(name "Sheetfile")
@@ -13677,7 +13389,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/")
+				(names "/05 J1 40-pin (W17), link supplies/")
 				(tstamps "/2343ef57-6e8b-5c50-bc8e-457ca9e96908/")
 			)
 			(tstamps "afe022d8-fab0-57fb-a53b-38cfdb51f22b")
@@ -13695,414 +13407,10 @@
 				)
 			)
 		)
-		(comp
-			(ref "R502")
-			(value "47")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "tube_hv_supplies_rev4")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies")
-			)
-			(property
-				(name "Sheetfile")
-				(value "05_interface.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/")
-				(tstamps "/2343ef57-6e8b-5c50-bc8e-457ca9e96908/")
-			)
-			(tstamps "1a71cbac-775b-50d1-bb0c-30b3b145a447")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R503")
-			(value "680 (threshold ~2 mA)")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "tube_hv_supplies_rev4")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies")
-			)
-			(property
-				(name "Sheetfile")
-				(value "05_interface.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/")
-				(tstamps "/2343ef57-6e8b-5c50-bc8e-457ca9e96908/")
-			)
-			(tstamps "c32df925-98f5-57a3-92a0-e97b5dc0a868")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R504")
-			(value "10k")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "tube_hv_supplies_rev4")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies")
-			)
-			(property
-				(name "Sheetfile")
-				(value "05_interface.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/")
-				(tstamps "/2343ef57-6e8b-5c50-bc8e-457ca9e96908/")
-			)
-			(tstamps "a04199c5-a710-5062-98f9-276132a974f4")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R505")
-			(value "1k")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "tube_hv_supplies_rev4")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies")
-			)
-			(property
-				(name "Sheetfile")
-				(value "05_interface.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/")
-				(tstamps "/2343ef57-6e8b-5c50-bc8e-457ca9e96908/")
-			)
-			(tstamps "13807314-9cd8-5974-9368-773ea31b05fc")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U501")
-			(value "TLP293 (CTR >= 50 %)")
-			(footprint "Package_SO:SOIC-4_4.55x2.6mm_P1.27mm")
-			(datasheet "https://toshiba.semicon-storage.com/info/TLP293_datasheet_en_20191129.pdf?did=14419&prodName=TLP293")
-			(description "DC Optocoupler, Vce 80V, CTR 50-100%, SOP4")
-			(fields
-				(field
-					(name "MPN") "TLP293(GB-TPL,E)")
-				(field
-					(name "Footprint") "Package_SO:SOIC-4_4.55x2.6mm_P1.27mm")
-				(field
-					(name "Datasheet") "https://toshiba.semicon-storage.com/info/TLP293_datasheet_en_20191129.pdf?did=14419&prodName=TLP293")
-				(field
-					(name "Description") "DC Optocoupler, Vce 80V, CTR 50-100%, SOP4")
-			)
-			(libsource
-				(lib "tube_hv_supplies_rev4")
-				(part "TLP293")
-				(description "DC Optocoupler, Vce 80V, CTR 50-100%, SOP4")
-			)
-			(property
-				(name "MPN")
-				(value "TLP293(GB-TPL,E)")
-			)
-			(property
-				(name "Sheetname")
-				(value "05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies")
-			)
-			(property
-				(name "Sheetfile")
-				(value "05_interface.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "NPN DC Optocoupler")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "SOIC*4.55x2.6mm*P1.27mm*")
-			)
-			(sheetpath
-				(names "/05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/")
-				(tstamps "/2343ef57-6e8b-5c50-bc8e-457ca9e96908/")
-			)
-			(tstamps "aeb6385d-353a-5b8b-96e4-5ca21ea7a839")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "3")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U502")
-			(value "74LVC1G17")
-			(footprint "Package_TO_SOT_SMD:SOT-23-5")
-			(datasheet "https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf")
-			(description "Single Schmitt Buffer Gate, Low-Voltage CMOS")
-			(fields
-				(field
-					(name "MPN") "SN74LVC1G17DBVR")
-				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
-				(field
-					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf")
-				(field
-					(name "Description") "Single Schmitt Buffer Gate, Low-Voltage CMOS")
-			)
-			(libsource
-				(lib "tube_hv_supplies_rev4")
-				(part "74LVC1G17")
-				(description "Single Schmitt Buffer Gate, Low-Voltage CMOS")
-			)
-			(property
-				(name "MPN")
-				(value "SN74LVC1G17DBVR")
-			)
-			(property
-				(name "Sheetname")
-				(value "05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies")
-			)
-			(property
-				(name "Sheetfile")
-				(value "05_interface.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Single Gate Buff Schmitt LVC CMOS")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "SOT?23* SOT?553* Texas?R-PDSO-G5?DCK* Texas?R-PDSO-N5?DRL* Texas?X2SON*0.8x0.8mm*P0.48mm*")
-			)
-			(sheetpath
-				(names "/05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/")
-				(tstamps "/2343ef57-6e8b-5c50-bc8e-457ca9e96908/")
-			)
-			(tstamps "a96f0413-ab92-5fb2-b907-6a12dac0a492")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "4")
-						)
-					)
-				)
-			)
-		)
 	)
 	(groups)
 	(variants)
 	(libparts
-		(libpart
-			(lib "tube_hv_supplies_rev4")
-			(part "74LVC1G17")
-			(description "Single Schmitt Buffer Gate, Low-Voltage CMOS")
-			(docs "https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf")
-			(footprints
-				(fp "SOT?23*")
-				(fp "SOT?553*")
-				(fp "Texas?R-PDSO-G5?DCK*")
-				(fp "Texas?R-PDSO-N5?DRL*")
-				(fp "Texas?X2SON*0.8x0.8mm*P0.48mm*")
-			)
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "74LVC1G17")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf")
-				(field
-					(name "Description") "Single Schmitt Buffer Gate, Low-Voltage CMOS")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "NC")
-					(type "no_connect")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "3")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "4")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "5")
-					(name "VCC")
-					(type "power_in")
-				)
-			)
-		)
 		(libpart
 			(lib "tube_hv_supplies_rev4")
 			(part "ADS7056")
@@ -14558,43 +13866,6 @@
 				(pin
 					(num "2")
 					(name "A")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "tube_hv_supplies_rev4")
-			(part "D_TVS")
-			(description "Bidirectional transient-voltage-suppression diode")
-			(footprints
-				(fp "TO-???*")
-				(fp "*_Diode_*")
-				(fp "*SingleDiode*")
-				(fp "D_*")
-			)
-			(fields
-				(field
-					(name "Reference") "D")
-				(field
-					(name "Value") "D_TVS")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Bidirectional transient-voltage-suppression diode")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "A1")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "A2")
 					(type "passive")
 				)
 			)
@@ -15231,49 +14502,6 @@
 				)
 			)
 		)
-		(libpart
-			(lib "tube_hv_supplies_rev4")
-			(part "TLP293")
-			(description "DC Optocoupler, Vce 80V, CTR 50-100%, SOP4")
-			(docs "https://toshiba.semicon-storage.com/info/TLP293_datasheet_en_20191129.pdf?did=14419&prodName=TLP293")
-			(footprints
-				(fp "SOIC*4.55x2.6mm*P1.27mm*")
-			)
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "TLP293")
-				(field
-					(name "Footprint") "Package_SO:SOIC-4_4.55x2.6mm_P1.27mm")
-				(field
-					(name "Datasheet") "https://toshiba.semicon-storage.com/info/TLP293_datasheet_en_20191129.pdf?did=14419&prodName=TLP293")
-				(field
-					(name "Description") "DC Optocoupler, Vce 80V, CTR 50-100%, SOP4")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "4")
-					(name "")
-					(type "passive")
-				)
-			)
-		)
 	)
 	(libraries
 		(library
@@ -15363,11 +14591,6 @@
 			)
 			(node
 				(ref "C501")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C504")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -15481,17 +14704,6 @@
 				(ref "U411")
 				(pin "4")
 				(pinfunction "DVDD_4")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U501")
-				(pin "4")
-				(pintype "passive")
-			)
-			(node
-				(ref "U502")
-				(pin "5")
-				(pinfunction "VCC_5")
 				(pintype "power_in")
 			)
 		)
@@ -17461,143 +16673,6 @@
 		)
 		(net
 			(code "96")
-			(name "/05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/HVP_A")
-			(class "Default")
-			(node
-				(ref "D502")
-				(pin "1")
-				(pinfunction "K_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R502")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R503")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U501")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "97")
-			(name "/05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/HVP_N")
-			(class "Default")
-			(node
-				(ref "D501")
-				(pin "2")
-				(pinfunction "A2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "D502")
-				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "J501")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R503")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U501")
-				(pin "2")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "98")
-			(name "/05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/HVP_P")
-			(class "Default")
-			(node
-				(ref "D501")
-				(pin "1")
-				(pinfunction "A1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J501")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R502")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "99")
-			(name "/05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/HV_PERMIT_STAT")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "37")
-				(pinfunction "Pin_37_37")
-				(pintype "passive")
-			)
-			(node
-				(ref "U502")
-				(pin "4")
-				(pintype "output")
-			)
-		)
-		(net
-			(code "100")
-			(name "/05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/PERMIT_E")
-			(class "Default")
-			(node
-				(ref "R504")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R505")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U501")
-				(pin "3")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "101")
-			(name "/05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/PERMIT_F")
-			(class "Default")
-			(node
-				(ref "C503")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R505")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U502")
-				(pin "2")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "102")
 			(name "ADC_CS")
 			(class "Default")
 			(node
@@ -17625,7 +16700,7 @@
 			)
 		)
 		(net
-			(code "103")
+			(code "97")
 			(name "ADC_SCK")
 			(class "Default")
 			(node
@@ -17658,7 +16733,7 @@
 			)
 		)
 		(net
-			(code "104")
+			(code "98")
 			(name "ADC_SCK_RET")
 			(class "Default")
 			(node
@@ -17674,7 +16749,7 @@
 			)
 		)
 		(net
-			(code "105")
+			(code "99")
 			(name "ADC_SDO1")
 			(class "Default")
 			(node
@@ -17690,7 +16765,7 @@
 			)
 		)
 		(net
-			(code "106")
+			(code "100")
 			(name "ADC_SDO2")
 			(class "Default")
 			(node
@@ -17706,7 +16781,7 @@
 			)
 		)
 		(net
-			(code "107")
+			(code "101")
 			(name "B_P")
 			(class "Default")
 			(node
@@ -17753,7 +16828,7 @@
 			)
 		)
 		(net
-			(code "108")
+			(code "102")
 			(name "GH1")
 			(class "Default")
 			(node
@@ -17784,7 +16859,7 @@
 			)
 		)
 		(net
-			(code "109")
+			(code "103")
 			(name "GH2")
 			(class "Default")
 			(node
@@ -17815,7 +16890,7 @@
 			)
 		)
 		(net
-			(code "110")
+			(code "104")
 			(name "GL1")
 			(class "Default")
 			(node
@@ -17846,7 +16921,7 @@
 			)
 		)
 		(net
-			(code "111")
+			(code "105")
 			(name "GL2")
 			(class "Default")
 			(node
@@ -17877,7 +16952,7 @@
 			)
 		)
 		(net
-			(code "112")
+			(code "106")
 			(name "GND")
 			(class "Default")
 			(node
@@ -18056,16 +17131,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C503")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C504")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
 				(ref "J1")
 				(pin "18")
 				(pinfunction "Pin_18_18")
@@ -18196,11 +17261,6 @@
 			)
 			(node
 				(ref "R501")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R504")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -18354,15 +17414,9 @@
 				(pinfunction "GND_3")
 				(pintype "power_in")
 			)
-			(node
-				(ref "U502")
-				(pin "3")
-				(pinfunction "GND_3")
-				(pintype "power_in")
-			)
 		)
 		(net
-			(code "113")
+			(code "107")
 			(name "GND_STAR")
 			(class "Default")
 			(node
@@ -18436,7 +17490,7 @@
 			)
 		)
 		(net
-			(code "114")
+			(code "108")
 			(name "HV_ENABLE")
 			(class "Default")
 			(node
@@ -18476,7 +17530,7 @@
 			)
 		)
 		(net
-			(code "115")
+			(code "109")
 			(name "IC1")
 			(class "Default")
 			(node
@@ -18502,7 +17556,7 @@
 			)
 		)
 		(net
-			(code "116")
+			(code "110")
 			(name "IC2")
 			(class "Default")
 			(node
@@ -18528,7 +17582,7 @@
 			)
 		)
 		(net
-			(code "117")
+			(code "111")
 			(name "IS1")
 			(class "Default")
 			(node
@@ -18560,7 +17614,7 @@
 			)
 		)
 		(net
-			(code "118")
+			(code "112")
 			(name "IS2")
 			(class "Default")
 			(node
@@ -18592,7 +17646,7 @@
 			)
 		)
 		(net
-			(code "119")
+			(code "113")
 			(name "MUX_A0")
 			(class "Default")
 			(node
@@ -18620,7 +17674,7 @@
 			)
 		)
 		(net
-			(code "120")
+			(code "114")
 			(name "MUX_A1")
 			(class "Default")
 			(node
@@ -18648,7 +17702,7 @@
 			)
 		)
 		(net
-			(code "121")
+			(code "115")
 			(name "MUX_A2")
 			(class "Default")
 			(node
@@ -18676,7 +17730,7 @@
 			)
 		)
 		(net
-			(code "122")
+			(code "116")
 			(name "PGND")
 			(class "Default")
 			(node
@@ -18842,7 +17896,7 @@
 			)
 		)
 		(net
-			(code "123")
+			(code "117")
 			(name "PWM_H1")
 			(class "Default")
 			(node
@@ -18864,7 +17918,7 @@
 			)
 		)
 		(net
-			(code "124")
+			(code "118")
 			(name "PWM_H2")
 			(class "Default")
 			(node
@@ -18886,7 +17940,7 @@
 			)
 		)
 		(net
-			(code "125")
+			(code "119")
 			(name "PWM_L1")
 			(class "Default")
 			(node
@@ -18908,7 +17962,7 @@
 			)
 		)
 		(net
-			(code "126")
+			(code "120")
 			(name "PWM_L2")
 			(class "Default")
 			(node
@@ -18930,7 +17984,7 @@
 			)
 		)
 		(net
-			(code "127")
+			(code "121")
 			(name "SW1")
 			(class "Default")
 			(node
@@ -18979,7 +18033,7 @@
 			)
 		)
 		(net
-			(code "128")
+			(code "122")
 			(name "SW2")
 			(class "Default")
 			(node
@@ -19028,7 +18082,7 @@
 			)
 		)
 		(net
-			(code "129")
+			(code "123")
 			(name "UC1")
 			(class "Default")
 			(node
@@ -19060,7 +18114,7 @@
 			)
 		)
 		(net
-			(code "130")
+			(code "124")
 			(name "UC2")
 			(class "Default")
 			(node
@@ -19092,7 +18146,7 @@
 			)
 		)
 		(net
-			(code "131")
+			(code "125")
 			(name "UIN")
 			(class "Default")
 			(node
@@ -19150,7 +18204,7 @@
 			)
 		)
 		(net
-			(code "132")
+			(code "126")
 			(name "V_ANODE")
 			(class "Default")
 			(node
@@ -19187,7 +18241,7 @@
 			)
 		)
 		(net
-			(code "133")
+			(code "127")
 			(name "V_SCREEN")
 			(class "Default")
 			(node
@@ -19224,7 +18278,7 @@
 			)
 		)
 		(net
-			(code "134")
+			(code "128")
 			(name "unconnected-(J1-Pin_1-Pad1)")
 			(class "Default")
 			(node
@@ -19235,7 +18289,7 @@
 			)
 		)
 		(net
-			(code "135")
+			(code "129")
 			(name "unconnected-(J1-Pin_3-Pad3)")
 			(class "Default")
 			(node
@@ -19246,7 +18300,7 @@
 			)
 		)
 		(net
-			(code "136")
+			(code "130")
 			(name "unconnected-(J1-Pin_5-Pad5)")
 			(class "Default")
 			(node
@@ -19257,7 +18311,7 @@
 			)
 		)
 		(net
-			(code "137")
+			(code "131")
 			(name "unconnected-(J1-Pin_7-Pad7)")
 			(class "Default")
 			(node
@@ -19268,7 +18322,7 @@
 			)
 		)
 		(net
-			(code "138")
+			(code "132")
 			(name "unconnected-(J1-Pin_8-Pad8)")
 			(class "Default")
 			(node
@@ -19279,7 +18333,7 @@
 			)
 		)
 		(net
-			(code "139")
+			(code "133")
 			(name "unconnected-(J1-Pin_9-Pad9)")
 			(class "Default")
 			(node
@@ -19290,7 +18344,7 @@
 			)
 		)
 		(net
-			(code "140")
+			(code "134")
 			(name "unconnected-(J1-Pin_10-Pad10)")
 			(class "Default")
 			(node
@@ -19301,7 +18355,7 @@
 			)
 		)
 		(net
-			(code "141")
+			(code "135")
 			(name "unconnected-(J1-Pin_21-Pad21)")
 			(class "Default")
 			(node
@@ -19312,7 +18366,7 @@
 			)
 		)
 		(net
-			(code "142")
+			(code "136")
 			(name "unconnected-(J1-Pin_23-Pad23)")
 			(class "Default")
 			(node
@@ -19323,7 +18377,7 @@
 			)
 		)
 		(net
-			(code "143")
+			(code "137")
 			(name "unconnected-(J1-Pin_24-Pad24)")
 			(class "Default")
 			(node
@@ -19334,7 +18388,7 @@
 			)
 		)
 		(net
-			(code "144")
+			(code "138")
 			(name "unconnected-(J1-Pin_25-Pad25)")
 			(class "Default")
 			(node
@@ -19345,7 +18399,7 @@
 			)
 		)
 		(net
-			(code "145")
+			(code "139")
 			(name "unconnected-(J1-Pin_26-Pad26)")
 			(class "Default")
 			(node
@@ -19356,7 +18410,7 @@
 			)
 		)
 		(net
-			(code "146")
+			(code "140")
 			(name "unconnected-(J1-Pin_27-Pad27)")
 			(class "Default")
 			(node
@@ -19367,7 +18421,7 @@
 			)
 		)
 		(net
-			(code "147")
+			(code "141")
 			(name "unconnected-(J1-Pin_28-Pad28)")
 			(class "Default")
 			(node
@@ -19378,7 +18432,18 @@
 			)
 		)
 		(net
-			(code "148")
+			(code "142")
+			(name "unconnected-(J1-Pin_37-Pad37)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "37")
+				(pinfunction "Pin_37_37")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "143")
 			(name "unconnected-(U407-NC-Pad7)")
 			(class "Default")
 			(node
@@ -19389,24 +18454,13 @@
 			)
 		)
 		(net
-			(code "149")
+			(code "144")
 			(name "unconnected-(U410-NC-Pad7)")
 			(class "Default")
 			(node
 				(ref "U410")
 				(pin "7")
 				(pinfunction "NC_7")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "150")
-			(name "unconnected-(U502-NC-Pad1)")
-			(class "Default")
-			(node
-				(ref "U502")
-				(pin "1")
-				(pinfunction "NC_1")
 				(pintype "no_connect")
 			)
 		)

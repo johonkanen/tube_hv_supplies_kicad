@@ -10,7 +10,7 @@ an L-shaped 192 cm² outline) and is kept as history only. Goal: a board close t
 |---|---|
 | D1 | Start again from v2; target roughly the v2 size (v2: 170 x 56.5 mm, 96 cm²) |
 | D2 | **All protection in the FPGA.** No comparators, latch or trip hardware on the board |
-| D3 | **No HV_PERMIT hardware gate.** HV_PERMIT is only reported to the FPGA (HV_PERMIT_STAT) |
+| D3 | **No HV_PERMIT hardware gate.** HV_PERMIT is only reported to the FPGA (HV_PERMIT_STAT). Superseded by D21 |
 | D4 | Main inductors: two 2 mH Fe-Si-Al toroids (32 mm OD, 16.4 mm thick, 0.8 mm wire, 6 A, leads 16.4 mm apart) **on the top side of the board**, as in v2 |
 | D5 | Two synchronous bucks, **constant frequency about 50 kHz, 180° apart** |
 | D6 | **Bidirectional current measurement** (the output ramps down by reversing the inductor current) with fast front ends: the switched current is sampled at chosen instants |
@@ -28,6 +28,7 @@ an L-shaped 192 cm² outline) and is kept as history only. Goal: a board close t
 | D18 | **Si8271DB (12 V UVLO grade) with a 15 V gate-drive supply**: VDRV = 15.1 V from an LM2731X boost on the link's +12 V (sheet 03). The 12 V grade turns on at 11.0 / 12.2 / 13.5 V (min / typ / max) and off at 9.6 / 10.8 / 12.1 V (Si827x datasheet Rev 0.5), so the bare 12 V link (about 11 V on the bootstrap) would not start it. With VDRV the high sides get about 14.2 V (0.7 V over the worst-case turn-on); the IGBTs are now driven near their 15 V datasheet condition (closes O3) (user, 2026-11-25) |
 | D19 | **Link supply budgets raised** (user, 2026-11-25): HV supplies +12 V **40 mA** (was 25 mA; 30 mA typ / 39 mA max with the VDRV boost) and 3V3 **60 mA** (was 30 mA; 51 mA typ / 60 mA max with the Si8271 input sides). To be written into ICD section 3 through the section 13 change (section 7); the control board's TMR-1212 (2 W) has the capacity |
 | D20 | **W17 uses the rev4 pinout** (section 4 / 8 table: FPGA-driven MUX_A0-2, two SDO, shared CS / SCLK, returned SCLK, HV_ENABLE on pad 38 with the HV-side pull-down), not IF-2.3 (user, 2026-11-27). The control board's 3V3 for W17 comes from a 12 → 3.3 V buck instead of its LM1117 (user, 2026-11-27, the control board's design). Proposal for the coordinating session: `rev4/docs/icd_proposal_if-2.4.md` |
+| D21 | **No HV_PERMIT on the HV supplies** (user, 2026-11-28): the FPGA knows the voltages and gets BIAS_OK / OC_TRIP_N from the power amp over W15, so the W16 loop serves no purpose. Removed: J501, the TLP293 opto input, the 74LVC1G17, D501 / D502, R502-R505, C503 / C504; J1 pad 37 (HV_PERMIT_STAT) N/C; one isolator back channel fewer on the control board. Supersedes D3 |
 
 ## 2. Block list
 
@@ -43,7 +44,7 @@ an L-shaped 192 cm² outline) and is kept as history only. Goal: a board close t
 | Current sense (x4) | 50 mΩ low-inductance shunt (wide-terminal), Kelvin sense, OPA2836 difference amp next to the shunt, reference = buffered AVDD/2 | replaces the 4 mΩ / LT1014 / shared 220 Ω bias |
 | Voltage sense | dividers for V_ANODE, V_SCREEN, UC1, UC2 and two independent RAW dividers, buffered | replaces U1 / the 3 MΩ dividers |
 | ADC | 2 x (TMUX1308 → driver → ADS7056), REF3030 as AVDD (3.0 V), buffered 1.5 V midpoint | replaces the analog ribbon, ADC1-ADC3, J2 |
-| HV_PERMIT | W16 current loop into an optocoupler → HV_PERMIT_STAT | status only (D3) |
+| ~~HV_PERMIT~~ | removed (D21): no W16, no optocoupler, pad 37 N/C | — |
 | Grounding | star point; fault / RF network (bridge ‖ Y2 ‖ 100 Ω) to one plated mounting hole as the chassis bond | per grounding.md |
 | Link | J1 40-pin 1.27 mm (W17), section 4 | new pad table |
 
@@ -100,7 +101,7 @@ a trip level. Two independent RAW dividers, one per ADC.
 | Direction | Signals | Count |
 |---|---|---|
 | card → HV | PWM_H1, PWM_L1, PWM_H2, PWM_L2 (pull-downs), HV_ENABLE (100k pull-down, to the driver EN pins), ADC_SCLK, ADC_CS, MUX_A0, MUX_A1, MUX_A2 | 10 |
-| HV → card | ADC_SDO1, ADC_SDO2, ADC_SCK_RET (optional), HV_PERMIT_STAT | 3-4 |
+| HV → card | ADC_SDO1, ADC_SDO2, ADC_SCK_RET | 3 |
 | power | 3V3, +12V (from the isolated supply on the control board), GND between the fast lines | |
 
 Fewer isolator channels than IF-2.2 (9 forward / 10 back). The pad numbers come with the schematic.
@@ -124,7 +125,7 @@ MKP1848C55050JK2 32 x 11 x 21 mm (section 9); 100 µH Bourns SRR1260 12.5 x 12.5
 - **Front edge:** B_P / B_N at the east end under the PSU's front cable hole (W01), input L and cap, the
   four RAW_SS / GND_PRE tabs at the west end (W02 / W03 leave forward, as in rev3).
 - **Rear edge:** V_ANODE, V_SCREEN, GND_PWR at the west end, toward the power amp's tabs (W04 / W05).
-- **West edge:** J1 facing the control board's J11, J501 (W16), the measurement block next to J1.
+- **West edge:** J1 facing the control board's J11, the measurement block next to J1 (J501 / W16 removed, D21).
 - TO-220 leads land at about x 675.3, so the board edge sits at x 677 (the rev3 envelope ended at 675).
 
 ## 6. Open items
@@ -143,7 +144,7 @@ MKP1848C55050JK2 32 x 11 x 21 mm (section 9); 100 µH Bourns SRR1260 12.5 x 12.5
 Drafted as **IF-2.4** in `rev4/docs/icd_proposal_if-2.4.md` (2026-11-27) for the user's review, then for the
 coordinating session (ICD section 13: board sessions propose, the coordinating session edits).
 
-- Section 8: HV_PERMIT is no longer a hardware gate (SAFE-6 wording); no fault latch, no hardware trips;
+- Section 8: no HV_PERMIT on the HV supplies at all (D21; W16 withdrawn, SAFE-6 wording); no fault latch, no hardware trips;
   HV_ENABLE stays as the driver enable with its pull-down (fail-safe state: card off → HV off).
 - Section 9: the IF-2.2 pad table is replaced by section 4 above (two ADS7056 behind muxes, shared CS /
   SCLK / address, two SDO); the AD7689, CS_FAST timing rules and the six data lines go.
@@ -162,10 +163,10 @@ intended pin table: **0 errors**) and `tools/p2k/bin/kicad-cli sch erc --severit
 warnings**: the two high-side Si8271 GND2 pins sit on the switch node by design; the two muxes' channels 6 and 7
 are tied to GND, a bidirectional pin on a power net).
 
-238 parts, 133 nets, 83 BOM lines (after D16-D18): 01 input / star 23, 02 bridges 30, 03 gate drive 48 (incl. the VDRV boost), 04 measurement
+227 parts, 127 nets, 75 BOM lines (after D16-D18, D21): 01 input / star 23, 02 bridges 30, 03 gate drive 48 (incl. the VDRV boost), 04 measurement
 121, 05 interface 16. J1 pads as in section 4 with: MUX_A0 11, MUX_A2 12, MUX_A1 13, ADC_SCK 14, ADC_CS 15,
 ADC_SCK_RET 16, ADC_SDO1 17, ADC_SDO2 19, PWM 29-32, GND 2/4/6/18/20/22/33/34, 3V3 35/36,
-HV_PERMIT_STAT 37, HV_ENABLE 38, +12V 39/40; the other pads N/C.
+HV_ENABLE 38, +12V 39/40; the other pads N/C (37 N/C since D21).
 
 Parts: section 9 (applied 2026-11-25). The Si8271 datasheet (Rev 0.5) does not
 state an internal pull on EN; the 10k pull-down on HV_ENABLE sets the default (EN low = outputs low).

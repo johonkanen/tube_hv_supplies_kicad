@@ -1,4 +1,4 @@
-ERC report (2026-11-25T22:20:42, Encoding UTF8)
+ERC report (2026-11-28T18:50:02, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
@@ -33,7 +33,7 @@ Report includes: Errors, Warnings, Exclusions
     @(325.12 mm, 424.18 mm): Symbol U410 Pin 4 [Y7, Bidirectional, Line]
     @(71.12 mm, 199.39 mm): Symbol #FLG502 Pin 1 [Power output, Line]
 
-***** Sheet /05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies/
+***** Sheet /05 J1 40-pin (W17), link supplies/
 
  ** ERC messages: 6  Errors 0  Warnings 6
 

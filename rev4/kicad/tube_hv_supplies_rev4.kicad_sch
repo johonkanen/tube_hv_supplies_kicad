@@ -190,7 +190,7 @@
 			(color 0 0 0 0)
 		)
 		(uuid "2343ef57-6e8b-5c50-bc8e-457ca9e96908")
-		(property "Sheetname" "05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies"
+		(property "Sheetname" "05 J1 40-pin (W17), link supplies"
 			(at 152.4 78.04 0)
 			(effects
 				(font

@@ -15,7 +15,7 @@ the hardware trips and the fault latch.
 User decisions behind this change (`rev4/PLAN.md` section 1, all 2026-11-25 unless marked):
 
 - D2 all protection in the FPGA, with no trip hardware on the HV board.
-- D3 HV_PERMIT is reported only, not a hardware gate.
+- D3 / D21 (2026-11-28) no HV_PERMIT on the HV supplies: W16 is not used, pad 37 N/C.
 - D5 / D9 two synchronous bucks at a fixed ~50 kHz, center-aligned, 180° apart.
 - D7 / D8 two TMUX1308 + ADS7056 chains, mux address driven by the FPGA.
 - D10 a 115 x 88 mm rectangle.
@@ -26,13 +26,14 @@ User decisions behind this change (`rev4/PLAN.md` section 1, all 2026-11-25 unle
 
 Boards touched: **HV supplies rev 4 and the new control board** (W17 and the W17 isolators only; the
 control board's buck replaces its LM1117). Other boards are touched only through positions and cable routes
-(W01-W05, W16), mechanically. No other cable changes.
+(W01-W05), mechanically. **W16 (HV_PERMIT) is withdrawn**, which touches the power amp (its HV_PERMIT loop driver
+and J503 can go; BIAS_OK and OC_TRIP_N still reach the card over W15). No other cable changes.
 
 ---
 
 ## Section 13: new row
 
-| **IF-2.4 for W17 (2026-11-27; decisions [USER] 2026-11-25 / 27, HV supplies rev 4):** replaces IF-2.2's table and withdraws the proposed IF-2.3 (section 14). Two ADS7056 converters, each behind an 8:1 TMUX1308, one chain per bridge; **shared ADC_CS (15) and ADC_SCK (14)**; mux address **MUX_A0 / MUX_A1 / MUX_A2 on pads 11 / 13 / 12**, driven by the FPGA; data **ADC_SDO1 (17), ADC_SDO2 (19)** against the returned clock **ADC_SCK_RET (16)**. Pads 1, 3, 5, 21 and 25 become N/C (were SDO_VS, SDO_IC2, SDO_IL2, SDO_IL1 and HV_FAULT_N); the AD7689 pads (11-13 as ADC_DIN / ADC_SDO / ADC_CNV) are redefined as above. PWM pads 29-32 keep their meaning and now carry 50 kHz center-aligned PWM. HV_PERMIT_STAT 37 and HV_ENABLE 38 stay, but **there is no fault latch**: HV_ENABLE gates the drivers directly. Budgets: +12 V **40 mA**, 3V3 **60 mA**, both continuous. Isolators: 10 forward, 4 back. Boards touched: HV supplies rev 4 and the control board, a matched pair as before | decision **DEFINED** [USER] 2026-11-27; pad table **PROPOSED** (the control board confirms) |
+| **IF-2.4 for W17 (2026-11-27; decisions [USER] 2026-11-25 / 27, HV supplies rev 4):** replaces IF-2.2's table and withdraws the proposed IF-2.3 (section 14). Two ADS7056 converters, each behind an 8:1 TMUX1308, one chain per bridge; **shared ADC_CS (15) and ADC_SCK (14)**; mux address **MUX_A0 / MUX_A1 / MUX_A2 on pads 11 / 13 / 12**, driven by the FPGA; data **ADC_SDO1 (17), ADC_SDO2 (19)** against the returned clock **ADC_SCK_RET (16)**. Pads 1, 3, 5, 21 and 25 become N/C (were SDO_VS, SDO_IC2, SDO_IL2, SDO_IL1 and HV_FAULT_N); the AD7689 pads (11-13 as ADC_DIN / ADC_SDO / ADC_CNV) are redefined as above. PWM pads 29-32 keep their meaning and now carry 50 kHz center-aligned PWM. Pad 37 (HV_PERMIT_STAT) becomes N/C (no HV_PERMIT on the HV supplies, W16 withdrawn). HV_ENABLE 38 stays, but **there is no fault latch**: HV_ENABLE gates the drivers directly. Budgets: +12 V **40 mA**, 3V3 **60 mA**, both continuous. Isolators: 10 forward, 3 back. Boards touched: HV supplies rev 4 and the control board, a matched pair as before | decision **DEFINED** [USER] 2026-11-27; pad table **PROPOSED** (the control board confirms) |
 
 Compatibility matrix: replace the "HV supplies rev 3" row with **"HV supplies rev 4 | IF-1, and IF-2.4 on
 W17 | only with the new control board; never with the v2.5 card (its pads 1-13 drive analog / I2C lines
@@ -65,7 +66,7 @@ at the shunts. The link is isolated on the control board, as before.
 | 32 | PWM_H2 | card → HV | bridge 2 high side |
 | 33, 34 | GND | — | |
 | 35, 36 | 3V3 | card → HV | **51 mA typical, 60 mA worst, continuous; budget 60 mA** (4 x Si8271 input side 32-40 mA, 7 x OPA2836 14 mA, converters, muxes, reference 5 mA) |
-| 37 | HV_PERMIT_STAT | HV → card | high = HV_PERMIT loop current present (W16) |
+| 37 | N/C | — | was HV_PERMIT_STAT (W16 withdrawn) |
 | 38 | HV_ENABLE | card → HV | to the four Si8271 EN pins; 10k pull-down; low = drivers off at once |
 | 39, 40 | +12V | card → HV | **30 mA typical, 39 mA worst, continuous; budget 40 mA**; 11-14 V at the HV board (LM2731 boost to 15.1 V gate drive, 14 V max input) |
 
@@ -98,8 +99,9 @@ Details, replacing IF-2.2's bullets (**PROPOSED** unless marked):
   1.0-1.4 µs, sampled in its middle.
 - **Enable, permit and protection** ([USER] 2026-11-25, D2 / D3): **no comparators, no fault latch and no
   hardware trips on the HV board.** The four Si8271 drivers run while HV_ENABLE is high; HV_ENABLE low stops
-  them at once (10k pull-down on the HV board, so link unplugged or card off = HV off). HV_PERMIT (W16 loop)
-  is **reported only** (HV_PERMIT_STAT); the FPGA must drop HV_ENABLE when it goes low. The heartbeat
+  them at once (10k pull-down on the HV board, so link unplugged or card off = HV off). **No HV_PERMIT on
+  the HV supplies** ([USER] 2026-11-28): the FPGA drops HV_ENABLE on its own conditions (its voltage and current
+  readings, BIAS_OK and OC_TRIP_N from the power amp over W15, WARM_OK). The heartbeat
   monostable on the control board (IF-2.2) should stay: without a latch, a heartbeat drop-out stops the
   drivers, and they run again when HV_ENABLE returns, so the firmware restarts at feed-forward duty
   D = V_out / V_raw. All limits are firmware, from the converter readings:
@@ -110,10 +112,10 @@ Details, replacing IF-2.2's bullets (**PROPOSED** unless marked):
   Trip levels are to be set with the firmware (**OPEN**).
 - **Gate drive:** Si8271DB (12 V UVLO: on 11.0-13.5 V, off 9.6-12.1 V) from a 15.1 V boost on the link's
   +12 V; high sides by bootstrap (about 14.2 V).
-- **Isolators** (the control board's plan, 2026-11-26): 10 forward, 4 back on four ADuM14xE parts:
+- **Isolators** (the control board's plan, 2026-11-26): 10 forward, 3 back on four ADuM14xE parts:
   - PWM;
   - SCLK / CS / A0 / A1;
-  - one reversed part with SCK_RET, SDO1, SDO2 and HV_PERMIT_STAT on one die, so both data lines match the
+  - one reversed part with SCK_RET, SDO1 and SDO2 on one die (one channel spare), so both data lines match the
     returned clock;
   - A2 and HV_ENABLE.
 
@@ -125,10 +127,13 @@ Details, replacing IF-2.2's bullets (**PROPOSED** unless marked):
 
 ## Section 8: rows to change
 
-- **HV_PERMIT (HV inhibit):** HV supplies side: **status only** (HV_PERMIT_STAT, pad 37); the loop no longer
-  enables the gate drivers in hardware. The inhibit acts through the firmware dropping HV_ENABLE. This changes
-  SAFE-6's "hardware path, not firmware only" for the HV supplies ([USER] 2026-11-25, D3). The power amp's
-  side of the loop (BIAS_OK, over-current latch, WARM_OK) is unchanged.
+- **HV_PERMIT (HV inhibit):** **withdrawn** ([USER] 2026-11-28, D21). There is no W16 cable and no HV_PERMIT
+  input on the HV supplies. The inhibit is the firmware dropping HV_ENABLE: the card already gets BIAS_OK
+  (W15-7) and OC_TRIP_N (W15-8) from the power amp and runs the warm-up timer. This replaces SAFE-6's "hardware
+  path, not firmware only". On the power amp, the HV_PERMIT logic and loop driver and J503 (W16-a) are no
+  longer needed; BIAS_OK, the over-current latch and their W15 lines stay, as does the power amp's own clamping
+  of the bias. For the power amp session: the hardware WARM_OK timer only fed HV_PERMIT and could go too.
+- **HV_PERMIT logic on the power amp:** withdrawn with W16.
 - **Standby / HV enable (HV_ENABLE):** the drivers run when **HV_ENABLE** is high (no AND with HV_PERMIT or a
   latch on the HV board). The pull-down is 10k (was "100k"). The heartbeat monostable stays (control board).
 - **HV_FAULT_N and the fault latch:** **withdrawn** (no latch, pad 25 N/C).
@@ -137,6 +142,12 @@ Details, replacing IF-2.2's bullets (**PROPOSED** unless marked):
   ramp-down governor on RAW is now the only raw-rail protection on the HV side, besides the PSU's own. The
   480 / 450 / 500 V rule is unchanged.
 - **Tube PSU trip request:** "on HV_FAULT_N" → "on a firmware trip of the HV supplies".
+
+## Section 2.2: connector list
+
+- **W16 (HV_PERMIT, power amp J503 → HV supplies J501): withdrawn** ([USER] 2026-11-28, D21). W15 is unchanged
+  (BIAS_OK, OC_TRIP_N to the card); its HV_PERMIT mirror line (W15-9) loses its meaning, which is a power amp /
+  control board question.
 
 ## Section 3: HV supplies rows
 
@@ -173,7 +184,6 @@ Details, replacing IF-2.2's bullets (**PROPOSED** unless marked):
   |---|---|
   | J1 (W17) pin 1 | (566.37, 108.86) |
   | J1 (W17) pin 40 | (565.10, 84.73) (unchanged, facing J11) |
-  | J501 (W16) | (566.5, 57.5) |
   | J101 (W01) B_P / B_N | (660, 45) / (648, 45), under the PSU's front cable hole |
   | J102 (W02) RAW_SS1 / GND_PRE1 | (595, 45) / (607, 45) |
   | J103 (W03) RAW_SS2 / GND_PRE2 | (573.5, 45) / (585.5, 45) |
@@ -181,8 +191,7 @@ Details, replacing IF-2.2's bullets (**PROPOSED** unless marked):
   | J202 (W05) V_SCREEN | (600, 121) |
 
   **W04 / W05 are longer** than the rev 3 jumpers: from y 121 at x 576-600 to the power amp's tabs at
-  (514.5, 151.5-170.5), about 0.15-0.2 m, twisted. **W16** leaves from the west edge at y 57.5 instead of
-  (572.5, 117.5). **PROPOSED.**
+  (514.5, 151.5-170.5), about 0.15-0.2 m, twisted. W16 is withdrawn (no J501). **PROPOSED.**
 - **Section 5 (grounding):** remove the rev 3 TCM row (low-side tabs on the plate, 30 mA displacement
   peaks). With 50 kHz hard switching the tabs' capacitance to the wall is the path. Through the insulating pad
   that is a few pF per tab; at 20-50 V/ns that is 0.1-0.3 A spikes into the wall, returning through H101 and

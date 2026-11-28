@@ -13,7 +13,7 @@ SHEETS = [("01_input_star", "01 Raw HV input, RAW_SS feeds (links), input filter
           ("02_bridges", "02 Two synchronous bucks: V_ANODE and V_SCREEN power stages and filters"),
           ("03_gate_drive", "03 Si8271 isolated gate drivers, bootstrap"),
           ("04_measurement", "04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030"),
-          ("05_interface", "05 J1 40-pin (W17), HV_PERMIT status (W16), link supplies")]
+          ("05_interface", "05 J1 40-pin (W17), link supplies")]
 NS = uuid.uuid5(uuid.NAMESPACE_URL, PROJECT)
 
 
