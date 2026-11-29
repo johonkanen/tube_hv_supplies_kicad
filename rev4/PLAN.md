@@ -163,7 +163,7 @@ intended pin table: **0 errors**) and `tools/p2k/bin/kicad-cli sch erc --severit
 warnings**: the two high-side Si8271 GND2 pins sit on the switch node by design; the two muxes' channels 6 and 7
 are tied to GND, a bidirectional pin on a power net).
 
-227 parts, 127 nets, 75 BOM lines (after D16-D18, D21): 01 input / star 23, 02 bridges 30, 03 gate drive 48 (incl. the VDRV boost), 04 measurement
+228 parts, 127 nets, 76 BOM lines (after D16-D18, D21, C107 2026-11-29): 01 input / star 24, 02 bridges 30, 03 gate drive 48 (incl. the VDRV boost), 04 measurement
 121, 05 interface 16. J1 pads as in section 4 with: MUX_A0 11, MUX_A2 12, MUX_A1 13, ADC_SCK 14, ADC_CS 15,
 ADC_SCK_RET 16, ADC_SDO1 17, ADC_SDO2 19, PWM 29-32, GND 2/4/6/18/20/22/33/34, 3V3 35/36,
 HV_ENABLE 38, +12V 39/40; the other pads N/C (37 N/C since D21).
@@ -273,8 +273,8 @@ Blocks (all plate face B unless noted):
   the thin prepreg from a plane; the HV rules (2.5 mm) apply on every layer as before.
 - **Chain** `rev4/tools/route_chain.sh` (rev3's chain adapted): `make_pcb.py` -> KiCadRoutingTools steps by net group
   (`rev4/routing.json`, groups written by `rev4/tools/route_groups.py`), each locked when done: hvpow, hvsmall,
-  ground, star, gate, boost, kelvin, analog, spi, lv -> pours (`make_pcb.py --zones`) -> supplies -> leftovers ->
-  refill -> unlock. HV steps keep out of User.2 (the LV area and 6.2 mm circles round the non-plated standoffs).
+  ground, star, gate, boost, kelvin, analog, spi, lv -> pours (`make_pcb.py --zones`) -> fill -> supplies (0.3 mm)
+  -> leftovers -> refill -> unlock (order since run 5). HV steps keep out of User.2 (the LV area and 6.2 mm circles round the non-plated standoffs).
   Work boards in `rev4/build/route/NN_step.kicad_pcb`.
 
 - **First router pass on the power stage failed** (2026-11-29, step hvpow, 52 min): SW1 / SW2 / IS1 / IS2 boxed in at
@@ -291,10 +291,16 @@ Blocks (all plate face B unless noted):
     In2 to C102, F on to C104's negative.
   - B_P (F): J101 -> L101, C102 west of L101's UIN pad, round J101's PGND tabs and C101's negative to C101; C103 on B.
   - New DRC exception: copper inside a TO-220 pin field 1.0 mm to the edge (the stub ends inside the lead pad).
-- **Open (user): bridge 2 has no local HF capacitor.** Its collector is fed from C104 (47 µF electrolytic) along
-  about 39 mm of UIN copper; C105 (1 µF film) is at bridge 1. A 100 nF-1 µF / 630 V capacitor UIN-PGND at Q203's
-  collector (e.g. a second 1812 like C103, on B between R206 / R207 and Q203) would close bridge 2's loop locally;
-  that is a schematic change.
+- **C107 added (user 2026-11-29): bridge 2's local HF capacitor.** Bridge 2's collector was fed from C104 (47 µF
+  electrolytic) along about 39 mm of UIN copper (C105, the 1 µF film, is at bridge 1). C107 100 nF / 630 V X7R UIN-PGND
+  on the plate face beside Q203's collector (`draw_all.py` sheet 01, `make_pcb.py`, `bridge_copper.py`): **1210, not
+  1812** - no 1812 fits there (R207's Kelvin ties, C102's PGND pad, the PGND bar and QH2's gate link all need
+  2.5 mm from UIN). UIN pad inside Q203's pin field (A6: 0.8 mm to the gate / emitter leads), 2.6 mm from the
+  collector; PGND pad straight to C102's PGND pad (B, 1.0 mm); pads 1.8 mm apart (C107 added to the A6 parts).
+  QH2's gate link moved to In3 under it (0.8 mm from the collector lead, over the In2 SW2 link of the same domain),
+  up by a via east of R313 / R312. Candidate TDK C3225X7R2J104K230AA, stock to confirm; X7R at 400 V keeps roughly a
+  third of its capacitance (ESTIMATE), about 30-40 nF effective: it carries the switching edges locally,
+  C104 / C105 still carry the ripple current. Schematic: 228 parts, 76 BOM lines, netlist check 0 errors, ERC 0 errors / 6 warnings (unchanged).
 - **Run 2** (full chain with the drawn power stage): every step ran (about 85 min, the supply step 31 min of it);
   schematic parity 0, 44 unconnected on 23 nets, 11 DRC errors (GND tracks of the supply step through L201's tie
   slot: the router does not see the oval NPTH). Causes of the opens: the gate leads inside the pin fields again
@@ -309,3 +315,30 @@ Blocks (all plate face B unless noted):
   Still open: GND (11) and +3V3 (5) at the east driver inputs and U402, the U409 / U411 GND / +3V3 / ADC_SCK pins at
   J1, HV_ENABLE (U301 / U303 / U304), PWM_H2, U305's +12V pins and VDRV_FB (boost), shunt-amp nets of U401 / U402
   (IA2N / IA2P / IA3P / I_IL1 / MID) and three Kelvin legs (KS0N / KS0P / KS2N).
+- **Runs 4-7** (2026-11-29, same chain; DRC / parity / opens from `check_board.sh`):
+
+  | run | change | DRC errors | unconnected |
+  |---|---|---|---|
+  | 4 | C107; SW1 run to L201 joined to the link (it only touched before); L101 stub joined to the UIN trunk; supplies 0.3 mm | 0 | 35 on 19 nets |
+  | 5 | U401 2-3 mm south, amp1 / R411 / R413 out of the via-free bands; C103 fixed (packing order moved it); planes filled before the supplies | 0 | 33 on 16 nets |
+  | 6 | U402's parts packed round it (they had spread over 30 mm, across the B_P band); C410 fixed; U305 +12V pin 4-5 link drawn | 0 | 20 on 11 nets |
+  | 7 | U402 1 mm south, its 12 parts placed by hand in two columns (channel A south, B north, Kelvin inputs east) | 1 (router GND track on F 2.4 mm from SW1) | 22 on 12 nets |
+
+- **Why the last opens resist (via map, 2026-11-29):** no via may sit within 2.8 mm of HV copper on any layer (the
+  2.5 mm HV rule applies to the via's pad on every layer). The F-side HV runs therefore make via-free bands across
+  the plate face: the UIN trunk (x 661, and y 62.4 into Q203), the B_P trunk (x 655.8 and y 52.2), SW1 to L201
+  (y 115.5) and the In2 SW2 runs. The two shunt-amp clusters, both shunts' Kelvin net ties and the driver input
+  pins (U303 / U304 GND, +3V3, HV_ENABLE, PWM) all sit in or next to these bands, so their nets must cross on the
+  plate face alone, where the drivers, shunts and gate networks leave little room. Still open after run 7: seven
+  Kelvin legs (KS0N, KS1N, KS1P, KS2N, KS2P, KS3N, KS3P), GND / +3V3 at U303, U402 and the U409 / U411 / U410 pins
+  at J1, PWM_H2, SDOL1, ADC_SCK.
+- **Tried and dropped:** feeding Q203's collector from the south (y 79.4) to free the Kelvin ties of the y 62.4 UIN
+  segment: it must cross C102 -> C104's F PGND link, and on the inner layers the In2 SW2 run to L203 is in the way.
+- **Options (user decision):** (a) vias with their pads removed on the layers they do not connect (KiCad "remove
+  unused layers"); the barrel inside the laminate then counts as an internal conductor (IPC-2221B B1, 301-500 V:
+  0.25 mm), and only the via's own layers keep 2.5 mm - this needs an HV rule change for vias and a check of the
+  barrel's surface ends; (b) more placement work: move the driver input parts and Kelvin resistors off the bands
+  and draw the Kelvin pairs by script (an estimated several more chain runs); (c) route the last opens by hand in
+  KiCad and replay them as a script step.
+- **Also noted:** the router places some vias in pads (53 in run 4's analog step log: C103, C201, C302, C310 ...):
+  via-in-pad needs filling at the fab or a cleanup step (fab_fixes) before ordering.

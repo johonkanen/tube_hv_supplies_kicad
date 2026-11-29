@@ -6,7 +6,7 @@ Drawn deterministically and locked before the router runs (PLAN 10.2); the route
     tools/p2k/bin/kipy rev4/tools/bridge_copper.py IN.kicad_pcb OUT.kicad_pcb
 
 Every point is a pad ("REF.PAD") or a chassis coordinate (x, y); a track takes the net of its first pad.
-Layers: F = bottom (THT side), In2, B = plate side. In3 is kept free under the In2 power copper (the In2-In3
+Layers: F = bottom (THT side), In2, In3 (QH2 gate only), B = plate side. In3 is kept free under the In2 power copper (the In2-In3
 prepreg is thin). TO-220 lead rows at x 674.5: copper inside a pin field keeps 0.8 mm (IPC A6, rule 'TO-220 pin
 fields'), the vertical links run at x 671.6, 0.95 mm from the neighbouring leads.
 """
@@ -83,7 +83,7 @@ def uin(d):
     """UIN (F): C104 north between C102's pads (0.5 mm to B_P, 2.5 mm to PGND) to L101 and Q203's collector;
     C104 south to C105 and Q201's collector."""
     d.track("F", 1.5, ["C104.1", (661.0, 81.3), (661.0, 62.4), (669.9, 62.4), (671.0, 66.0), "Q203.2"])
-    d.track("F", 1.5, [(661.0, 58.8), "L101.2"], net="C104.1")
+    d.track("F", 1.5, [(661.0, 62.4), (661.0, 58.8), "L101.2"], net="C104.1")
     d.track("F", 1.8, ["C104.1", (659.6, 85.3), (659.6, 98.0), "C105.1"])
     d.track("F", 1.6, ["C105.1", (663.0, 100.0), "Q201.2"])
 
@@ -92,7 +92,7 @@ def bridge1(d):
     """Rear bridge: C105 -> Q201 (F, y 100) -> SW1 link x 671.6 (F) -> Q202 -> IS1 (B) -> R201 -> PGND bar (B)
     -> vias -> F back to C105's negative. SW1 west to L201 along y 115.5 (F). PGND from C104 down In2 to the bar."""
     d.track("F", 1.5, ["Q201.3", (VX, 105.0), (VX, 114.0), "Q202.2"])
-    d.track("F", 1.5, [(VX, 115.5), (647.0, 115.5), "L201.1"], net="Q201.3")    # south of L201's tie slot
+    d.track("F", 1.5, [(VX, 114.0), (VX, 115.5), (647.0, 115.5), "L201.1"], net="Q201.3")    # south of L201's slot
     d.track("B", 1.2, ["Q202.3", (VX, 119.4), "R201.1"])
     d.track("B", 2.4, ["R202.2", "R201.2"])
     for y in (119.6, 121.0, 122.4):
@@ -118,6 +118,10 @@ def bridge2(d):
     d.via(667.6, 58.6, "R207.2")      # on the bar; In2 to C102 (the B side south of R207 holds the Kelvin ties)
     d.track("In2", 1.2, [(667.6, 58.6), "C102.2"], net="R207.2")
     d.track("F", 1.5, ["C102.2", "C104.2"])
+    # C107 (bridge 2's local UIN cap, plate face): UIN pad to Q203's collector, PGND pad to C102's PGND pad
+    # (each starts at its pad's outer edge: the round end stays 2.5 mm from the other pad)
+    d.track("B", 1.0, [(672.55, 66.0), "Q203.2"], net="C107.1")
+    d.track("B", 1.0, [(668.35, 66.0), "C102.2"], net="C107.2")
 
 
 def gates(d):
@@ -133,7 +137,11 @@ def gates(d):
     d.track("B", 0.5, ["R316.2", "Q204.1"])
     # QH2: Q203's gate down beside its leads (0.85 mm to the collector) to R313 / R312, then between the bootstrap
     # caps C310 / C311 (0.3 mm wide, 0.27 mm each side, same domain) to R314 / C312
-    d.track("B", 0.4, ["Q203.1", (672.25, 64.6), (672.25, 69.4), "R313.2", "R312.2"])
+    # The gate link runs on In3 (C107 sits on the plate face beside the collector), 0.8 mm from the collector lead,
+    # over the In2 SW2 link (same domain), up by a via east of R313 / R312
+    d.track("In3", 0.4, ["Q203.1", (672.3, 64.4), (672.3, 69.9), (674.0, 71.3)])
+    d.via(674.0, 71.3, "Q203.1", 0.6, 0.3)
+    d.track("B", 0.4, [(674.0, 71.3), "R313.2", "R312.2"], net="Q203.1")
     d.track("B", 0.25, ["R312.2", (672.15, 73.6), (672.15, 77.3), "R314.1", "C312.1"])
 
 def b_p(d):
@@ -145,6 +153,11 @@ def b_p(d):
     d.track("F", 1.5, [(655.8, 52.2), (628.5, 52.2), "C101.1"], net="L101.1")
 
 
+def lv_stubs(d):
+    """Low-voltage links the router failed in runs 3-5 although the pads are neighbours."""
+    d.track("B", 0.3, ["U305.4", "U305.5"])        # +12V: VIN / EN of the boost
+
+
 def main():
     src, dst = sys.argv[1], sys.argv[2]
     b = pcbnew.LoadBoard(src)
@@ -154,6 +167,7 @@ def main():
     bridge2(d)
     b_p(d)
     gates(d)
+    lv_stubs(d)
     pcbnew.SaveBoard(dst, b)
     print(f"{dst}: bridge copper drawn")
 

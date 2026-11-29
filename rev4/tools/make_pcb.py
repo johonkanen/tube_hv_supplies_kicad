@@ -53,6 +53,7 @@ TAB_SCREWS = []
 # B, about 0.2 mm of prepreg away) can lie under it without facing HV through thin dielectric. West of the divider
 # rows' low ends (x 585.6), between R102 (B_P / RAW_SS2, y 52) and J201 (V_ANODE, y 118.5).
 LV_AREA = (562.0, 56.5, 584.5, 114.5)
+AMP2_AREA = (647.8, 56.0, 657.2, 72.2)      # bridge 2's current amp round U402 (north of L203's tie band)
 TIE_BANDS = [(633.5, 107.3, 656.5, 111.3), (633.5, 72.3, 656.5, 76.3)]
 RESERVED = [("B", b) for b in TIE_BANDS]
 WALL_X = 678.0
@@ -154,6 +155,27 @@ PADS = {
     # collectors themselves are boxed in by the gate / emitter pads
     "C206": ("B", {"1": (660.0, 83.5), "2": (664.1, 83.5)}),
     "C201": ("B", {"1": (660.0, 87.5), "2": (664.1, 87.5)}),
+    # bridge 2's local UIN cap (1210, user 2026-11-29): UIN pad inside Q203's pin field 2.6 mm from the collector
+    # (0.8 mm to the gate / emitter leads, A6), PGND pad to C102's PGND pad; QH2's gate link runs on In3 under it
+    # C103 (B_P 100 nF) fixed where layout step 1 packed it: the drawn B_P / PGND copper ends on its pads
+    "C103": ("B", {"1": (661.45, 54.0), "2": (665.55, 54.0)}),
+    # bridge 2's current amp (U402 at 652.1 / 63.0): one channel per side in two columns of 0603 (x 648.8-654.4: L203's UC2 pad, L101's
+    # UIN pad and C102's B_P pad need 2.5 mm). Channel A (KS2, pins 1-3 at y 65.5) south, channel B (KS3, pins 5-7 at
+    # y 60.5) north; vias are possible west of x 652.2 (F-side B_P trunk at x 655.8). C410 = U402's +3V3 decoupler.
+    "R412": ("B", {"1": (650.875, 67.75), "2": (649.225, 67.75)}),     # IA2P / MID
+    "R414": ("B", {"1": (652.275, 67.75), "2": (653.925, 67.75)}),     # IA2N / I_IL2
+    "C408": ("B", {"1": (650.825, 69.55), "2": (649.275, 69.55)}),     # IA2P / MID
+    "C409": ("B", {"1": (652.325, 69.55), "2": (653.875, 69.55)}),     # IA2N / I_IL2
+    "R411": ("B", {"1": (649.225, 71.35), "2": (650.875, 71.35)}),     # KS2P -> IA2P
+    "R413": ("B", {"1": (653.925, 71.35), "2": (652.275, 71.35)}),     # KS2N -> IA2N
+    "R417": ("B", {"1": (650.875, 58.25), "2": (649.225, 58.25)}),     # IA3P / MID
+    "R419": ("B", {"1": (652.275, 58.25), "2": (653.925, 58.25)}),     # IA3N / I_IC2
+    "C412": ("B", {"1": (650.825, 56.45), "2": (649.275, 56.45)}),     # IA3P / MID
+    "C413": ("B", {"1": (652.325, 56.45), "2": (653.875, 56.45)}),     # IA3N / I_IC2
+    "R416": ("B", {"1": (649.225, 54.65), "2": (650.875, 54.65)}),     # KS3P -> IA3P
+    "R418": ("B", {"1": (653.925, 54.65), "2": (652.275, 54.65)}),     # KS3N -> IA3N
+    "C410": ("B", {"1": (656.0, 60.0), "2": (656.0, 61.55)}),
+    "C107": ("B", {"1": (671.925, 66.0), "2": (668.975, 66.0)}),
     # ---- HV dividers (B): each output chain is a row running west from its film's HV pin (HV end east), the
     # DVx3 end at x 585.6 next to its buffer; the two RAW chains share the band between UC2 and UC1, fed from the east
     # (B_P / UIN trunk entering between the film pins), U405 at their low ends
@@ -187,7 +209,7 @@ AT = {
     "U301": ("B", 666.5, 92.5, 0), "U302": ("B", 666.0, 108.5, 0),
     "U303": ("B", 666.0, 73.5, 0), "U304": ("B", 667.2, 46.5, 0),
     # current amplifiers next to their shunts
-    "U401": ("B", 655.5, 119.5, 270), "U402": ("B", 652.1, 61.0, 90),
+    "U401": ("B", 655.5, 122.6, 270), "U402": ("B", 652.1, 63.0, 90),
     # measurement block (B, between the film pins and next to J1): buffers between their chains, muxes west of
     # them, the ADC driver and ADCs at J1's SPI pins
     "U404": ("B", 583.0, 67.5, 270), "U410": ("B", 577.0, 67.5, 90),
@@ -214,13 +236,14 @@ GROUPS = {}
 EAST_R = [("B", 650.0, 99.5, 674.5, 126.5), ("B", 636.5, 111.5, 650.0, 126.5)]
 EAST_F = [("B", 650.0, 39.5, 674.5, 76.0), ("B", 636.5, 39.5, 650.0, 50.0), ("B", 636.5, 64.5, 650.0, 72.2)]
 EAST_M = [("B", 650.0, 76.0, 674.5, 99.5), ("B", 636.5, 76.4, 650.0, 85.0)]
-GROUPS["boost"] = ([("B", 652.1, 86.0, 662.0, 107.0), ("B", 648.7, 76.5, 654.5, 83.9)],
+GROUPS["boost"] = ([("B", 652.1, 85.0, 657.4, 108.0), ("B", 652.1, 86.0, 662.0, 107.0)],    # west of the UIN band first
                    ["U305", "L301", "D303", "C319", "C317", "R320", "R319", "C318"])
-GROUPS["amp1"] = ([("B", 648.7, 111.8, 662.8, 126.5)],
+# amp1 / amp2 keep out of the via-free bands over the F-side HV runs (2.5 mm + via radius): SW1 to L201 along
+# y 115.5 (y 112-119) and the UIN trunk at x 661 (x 657.4-664.6); run 4 left their nets boxed in there
+GROUPS["amp1"] = ([("B", 648.7, 119.0, 662.8, 126.5), ("B", 636.5, 119.0, 648.7, 126.5)],
                   ["R401", "R402", "R403", "R404", "R406", "R407", "R408", "R409", "C401", "C402", "C405", "C406", "C403"])
-GROUPS["amp2"] = ([("B", 649.55, 40.0, 656.5, 49.5), ("B", 649.55, 49.5, 654.7, 57.3), ("B", 649.55, 64.7, 654.85, 72.25), ("B", 654.85, 60.1, 662.3, 63.3)],
-                  ["R411", "R412", "R413", "R414", "R416", "R417", "R418", "R419", "C408", "C409", "C412", "C413", "C410"])
-GROUPS["hvcap"] = (EAST_R + EAST_M + EAST_F, ["C103"])
+# amp2: U402's parts packed round it in AMP2_AREA (run 5 spread them over 30 mm, across the F-side B_P trunk's band at
+# y 52.2 where no via can go, and left their nets boxed in); the HV steps keep out of the area (hv_keepouts)
 GROUPS["drvin"] = ([("B", 655.0, 39.5, 664.0, 126.5)],
                    ["R301", "C301", "C305", "R306", "C309", "R310", "C313", "R315"])
 MEAS = []
@@ -244,7 +267,7 @@ GROUPS["ref"] = ([SOUTH, WEST], ["U412", "C437", "FB401", "C436", "U406", "C425"
 TARGET = {"C416": ("U403", "8"), "C419": ("U404", "8"), "C422": ("U405", "8"), "C425": ("U406", "8"),
           "C427": ("U407", "16"), "C432": ("U410", "16"), "C428": ("U408", "8"), "C430": ("U409", "6"),
           "C431": ("U409", "4"), "C434": ("U411", "6"), "C435": ("U411", "4"), "C403": ("U401", "8"),
-          "C410": ("U402", "8"), "C502": ("J1", "39"), "C501": ("J1", "35"), "C437": ("U412", "2"),
+          "C502": ("J1", "39"), "C501": ("J1", "35"), "C437": ("U412", "2"),
           "C436": ("U412", "1"), "C301": ("U301", "2"), "C305": ("U302", "2"), "C309": ("U303", "2"),
           "C313": ("U304", "2"),
           "D303": ("U305", "1"), "C319": ("D303", "1"), "C317": ("U305", "5"), "R320": ("U305", "3"),
@@ -272,7 +295,7 @@ HV_ALL = HV_RAW + HV_SW + HV_OUT
 DIVIDERS = ["R421", "R422", "R423", "R426", "R427", "R428", "R431", "R432", "R433", "R436", "R437", "R438",
             "R441", "R442", "R443", "R446", "R447", "R448"]
 # parts whose own pad spacing is below 2.5 mm between HV nets (IPC-2221B A6, component terminations, 301-500 V: 0.8 mm)
-A6_PARTS = ["Q201", "Q202", "Q203", "Q204", "D301", "D302", "U301", "U303", "R105"] + DIVIDERS
+A6_PARTS = ["Q201", "Q202", "Q203", "Q204", "D301", "D302", "U301", "U303", "R105", "C107"] + DIVIDERS
 TO220 = ["Q201", "Q202", "Q203", "Q204"]
 
 
@@ -827,6 +850,7 @@ def hv_keepouts(board):
     non-plated standoff (4.0 mm from the hole edge, rule 'HV to the standoff holes'). Not a DRC rule: the DRC rules
     grade the result."""
     shape_poly(board, rect_pts(*LV_AREA), pcbnew.User_2, 0.1, fill=True)
+    shape_poly(board, rect_pts(*AMP2_AREA), pcbnew.User_2, 0.1, fill=True)
     for ref, (x, y) in HOLES.items():
         if ref != "H101":
             shape_poly(board, circle_pts(x, y, 6.2), pcbnew.User_2, 0.1, fill=True)
@@ -916,7 +940,7 @@ def silk_refs(board):
             f.Reference().SetVisible(False)
 
 
-GAPS = {"amp1": 0.2, "amp2": 0.2, "drvin": 0.3, "boost": 0.3, "meas": 0.3}    # extra courtyard gap per group (default 0.6)
+GAPS = {"amp1": 0.2, "amp2a": 0.2, "amp2b": 0.2, "drvin": 0.3, "boost": 0.3, "meas": 0.3}    # extra courtyard gap per group (default 0.6)
 DONE = set()
 PACKED = set()
 for _g in GROUPS.values():

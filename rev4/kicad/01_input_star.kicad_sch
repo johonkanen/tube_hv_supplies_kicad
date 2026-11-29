@@ -4523,6 +4523,137 @@
 		)
 	)
 	(symbol
+		(lib_id "tube_hv_supplies_rev4:C")
+		(at 162.56 115.57 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "60c4a902-b549-50e5-9daa-9ef9a0512a4e")
+		(property "Reference" "C107"
+			(at 162.56 113.03 270)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100n/630V X7R 1210 (at QH2's collector)"
+			(at 162.56 118.11 270)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+			(at 166.37 114.6048 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.56 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 162.56 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "97c50f0f-ecae-5de9-870a-20c4dc24ca31")
+		)
+		(pin "2"
+			(uuid "3be34a26-c65d-518e-8956-4d1b617a60ac")
+		)
+		(instances
+			(project "tube_hv_supplies_rev4"
+				(path "/921c3abe-b91f-5366-a41d-42f8772ac746/da535a5b-5610-58f9-b45e-e0e6772d3e13"
+					(reference "C107")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 158.75 115.57) (xy 156.21 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02b642b8-936d-5396-b010-4da9e4cd17ce")
+	)
+	(global_label "UIN"
+		(shape passive)
+		(at 156.21 115.57 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "accb6d6f-8d45-5fb7-af7e-5d5fbf81234e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 156.21 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 166.37 115.57) (xy 168.91 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a99529a4-7ee3-5c07-96de-27f5dd049742")
+	)
+	(global_label "PGND"
+		(shape passive)
+		(at 168.91 115.57 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1f42f2b5-25a8-5cc9-a9d2-9340585201bd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 168.91 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
 		(lib_id "tube_hv_supplies_rev4:PWR_FLAG")
 		(at 74.93 170.18 0)
 		(unit 1)
@@ -4595,7 +4726,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "02b642b8-936d-5396-b010-4da9e4cd17ce")
+		(uuid "e12ed600-59b0-5299-9f9e-d600b19a3e6f")
 	)
 	(global_label "PGND"
 		(shape passive)
@@ -4607,7 +4738,7 @@
 			)
 			(justify right)
 		)
-		(uuid "accb6d6f-8d45-5fb7-af7e-5d5fbf81234e")
+		(uuid "0fa8f4ea-baca-5057-bc7b-07f7213c7b25")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 74.93 172.72 0)
 			(effects
@@ -4692,7 +4823,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a99529a4-7ee3-5c07-96de-27f5dd049742")
+		(uuid "7b67f80b-5099-51db-964b-c898d68010c0")
 	)
 	(global_label "GND_STAR"
 		(shape passive)
@@ -4704,7 +4835,7 @@
 			)
 			(justify right)
 		)
-		(uuid "1f42f2b5-25a8-5cc9-a9d2-9340585201bd")
+		(uuid "0927ae85-ced5-5a3d-b96c-62e58279bb62")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 74.93 190.5 0)
 			(effects

@@ -40,6 +40,7 @@ FP_C = "Capacitor_SMD:C_0603_1608Metric"
 FP_C0805 = "Capacitor_SMD:C_0805_2012Metric"
 FP_C1206 = "Capacitor_SMD:C_1206_3216Metric"
 FP_HVC = "Capacitor_SMD:C_1812_4532Metric"
+FP_HVC1210 = "Capacitor_SMD:C_1210_3225Metric"
 FP_EL47 = "Capacitor_THT:CP_Radial_D16.0mm_P7.50mm"
 FP_EL22 = "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm"
 FP_FILM1U = "Capacitor_THT:C_Rect_L26.5mm_W10.5mm_P22.50mm_MKS4"
@@ -249,6 +250,11 @@ def sheet01(d):
            mpn="", note="star washer on cleaned aluminium (interfaces.md 14)")
     for i in range(3):
         d.part("MountingHole", f"H{i + 2}", 9.5 + i * 0.8, 8, {}, value="M3, non-plated", mpn="")
+    # bridge 2's local HF capacitor (user 2026-11-29): C4 / C5 sit at bridge 1; 1210 (an 1812 does not fit next to
+    # Q203's collector). Drawn last so the refs above keep their numbers (C107).
+    C(d, "C7", 6.5, 4.5, "UIN", "PGND", "100n/630V X7R 1210 (at QH2's collector)", fp=FP_HVC1210, mpn="",
+      note="candidate TDK C3225X7R2J104K230AA (630 V, 1210), stock to confirm; X7R at 400 V keeps roughly a third "
+           "(ESTIMATE)")
     d.part("PWR_FLAG", "#FLG101", 2.2, 7.6, {1: "PGND"}, value="PWR_FLAG")
     d.part("PWR_FLAG", "#FLG102", 2.2, 8.6, {1: "GND_STAR"}, value="PWR_FLAG")
 

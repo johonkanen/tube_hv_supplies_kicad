@@ -3,6 +3,7 @@ C101 C102 C104 C202 C207,5,47u/450V 105C,Capacitor_THT:CP_Radial_D16.0mm_P7.50mm
 C103,1,100n/630V X7R 1812,Capacitor_SMD:C_1812_4532Metric,,,,
 C105,1,1u/630V MKP,Capacitor_THT:C_Rect_L26.5mm_W10.5mm_P22.50mm_MKS4,,,,"film, P22.5"
 C106,1,100n Y2 300VAC,Capacitor_THT:C_Rect_L26.5mm_W8.5mm_P22.50mm_MKS4,TDK B32023A3104M,,,
+C107,1,100n/630V X7R 1210 (at QH2's collector),Capacitor_SMD:C_1210_3225Metric,,,,"candidate TDK C3225X7R2J104K230AA (630 V, 1210), stock to confirm; X7R at 400 V keeps roughly a third (ESTIMATE)"
 C201 C206,2,1n/1kV C0G 1812 (at the high-side collector),Capacitor_SMD:C_1812_4532Metric,,,,
 C203 C208,2,5u/500V MKP DC-link,Capacitor_THT:C_Rect_L31.5mm_W11.0mm_P27.50mm_MKS4,MKP1848C55050JK2,,,"first stage film, 0.16-0.18 A rms"
 C204 C209,2,10u/500V MKP DC-link,Capacitor_THT:C_Rect_L31.5mm_W20.0mm_P27.50mm_MKS4,Vishay MKP1848C61050JK2,,,"output film, 32 x 18 x 28 mm"

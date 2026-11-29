@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/jari/dev/tube_hv_supplies_kicad/rev4/kicad/tube_hv_supplies_rev4.kicad_sch")
-		(date "2026-11-28T18:49:59")
+		(date "2026-11-29T11:35:29")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -628,6 +628,60 @@
 				(tstamps "/da535a5b-5610-58f9-b45e-e0e6772d3e13/")
 			)
 			(tstamps "7540e75b-cf43-5f45-b772-b4de94c1a56c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C107")
+			(value "100n/630V X7R 1210 (at QH2's collector)")
+			(footprint "Capacitor_SMD:C_1210_3225Metric")
+			(description "Unpolarized capacitor")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1210_3225Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(libsource
+				(lib "tube_hv_supplies_rev4")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "01 Raw HV input, RAW_SS feeds (links), input filter, power star, fault network, bleeder")
+			)
+			(property
+				(name "Sheetfile")
+				(value "01_input_star.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/01 Raw HV input, RAW_SS feeds (links), input filter, power star, fault network, bleeder/")
+				(tstamps "/da535a5b-5610-58f9-b45e-e0e6772d3e13/")
+			)
+			(tstamps "60c4a902-b549-50e5-9daa-9ef9a0512a4e")
 			(units
 				(unit
 					(name "A")
@@ -12189,7 +12243,7 @@
 				(names "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/")
 				(tstamps "/bb87c7c4-6648-5a7d-8e1e-39561ce7cb5d/")
 			)
-			(tstamps "8aadbf0a-dc3a-5a8f-8206-a3d454a5a771" "75717071-aee3-5e66-92fa-33f6f6999d4c"
+			(tstamps "75717071-aee3-5e66-92fa-33f6f6999d4c" "8aadbf0a-dc3a-5a8f-8206-a3d454a5a771"
 				"5f070423-2cd2-5b75-b96a-666173e9d97a"
 			)
 			(units
@@ -12459,7 +12513,7 @@
 				(names "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/")
 				(tstamps "/bb87c7c4-6648-5a7d-8e1e-39561ce7cb5d/")
 			)
-			(tstamps "39409eae-4120-53ba-8714-ebaf8d7d3645" "57cc67ce-606f-5f4e-b08b-9e444e73f9fa"
+			(tstamps "57cc67ce-606f-5f4e-b08b-9e444e73f9fa" "39409eae-4120-53ba-8714-ebaf8d7d3645"
 				"31fec87b-cabe-5594-b0b2-10ac09a48ff7"
 			)
 			(units
@@ -14513,7 +14567,7 @@
 		(net
 			(code "1")
 			(name "+3V3")
-			(class "Default")
+			(class "SUPPLY,Default")
 			(node
 				(ref "C301")
 				(pin "1")
@@ -14710,7 +14764,7 @@
 		(net
 			(code "2")
 			(name "+12V")
-			(class "Default")
+			(class "SUPPLY,Default")
 			(node
 				(ref "C317")
 				(pin "1")
@@ -14755,7 +14809,7 @@
 		(net
 			(code "3")
 			(name "/01 Raw HV input, RAW_SS feeds (links), input filter, power star, fault network, bleeder/BLD1")
-			(class "Default")
+			(class "HV_MID,Default")
 			(node
 				(ref "R103")
 				(pin "2")
@@ -14770,7 +14824,7 @@
 		(net
 			(code "4")
 			(name "/01 Raw HV input, RAW_SS feeds (links), input filter, power star, fault network, bleeder/BR_DC")
-			(class "Default")
+			(class "CHASSIS,Default")
 			(node
 				(ref "D102")
 				(pin "1")
@@ -14787,7 +14841,7 @@
 		(net
 			(code "5")
 			(name "/01 Raw HV input, RAW_SS feeds (links), input filter, power star, fault network, bleeder/CHASSIS")
-			(class "Default")
+			(class "CHASSIS,Default")
 			(node
 				(ref "C106")
 				(pin "2")
@@ -14829,7 +14883,7 @@
 		(net
 			(code "7")
 			(name "/01 Raw HV input, RAW_SS feeds (links), input filter, power star, fault network, bleeder/RAW_SS1")
-			(class "Default")
+			(class "HV_RAW,Default")
 			(node
 				(ref "J102")
 				(pin "1")
@@ -14845,7 +14899,7 @@
 		(net
 			(code "8")
 			(name "/01 Raw HV input, RAW_SS feeds (links), input filter, power star, fault network, bleeder/RAW_SS2")
-			(class "Default")
+			(class "HV_RAW,Default")
 			(node
 				(ref "J103")
 				(pin "1")
@@ -14861,7 +14915,7 @@
 		(net
 			(code "9")
 			(name "/02 Two synchronous bucks: V_ANODE and V_SCREEN power stages and filters/BL1")
-			(class "Default")
+			(class "HV_MID,Default")
 			(node
 				(ref "R204")
 				(pin "2")
@@ -14876,7 +14930,7 @@
 		(net
 			(code "10")
 			(name "/02 Two synchronous bucks: V_ANODE and V_SCREEN power stages and filters/BL2")
-			(class "Default")
+			(class "HV_MID,Default")
 			(node
 				(ref "R209")
 				(pin "2")
@@ -14891,7 +14945,7 @@
 		(net
 			(code "11")
 			(name "/02 Two synchronous bucks: V_ANODE and V_SCREEN power stages and filters/CD1")
-			(class "Default")
+			(class "PWR,Default")
 			(node
 				(ref "C205")
 				(pin "2")
@@ -14906,7 +14960,7 @@
 		(net
 			(code "12")
 			(name "/02 Two synchronous bucks: V_ANODE and V_SCREEN power stages and filters/CD2")
-			(class "Default")
+			(class "PWR,Default")
 			(node
 				(ref "C210")
 				(pin "2")
@@ -14921,7 +14975,7 @@
 		(net
 			(code "13")
 			(name "/03 Si8271 isolated gate drivers, bootstrap/BOOT1")
-			(class "Default")
+			(class "HV_SW1,Default")
 			(node
 				(ref "C302")
 				(pin "1")
@@ -14948,7 +15002,7 @@
 		(net
 			(code "14")
 			(name "/03 Si8271 isolated gate drivers, bootstrap/BOOT2")
-			(class "Default")
+			(class "HV_SW2,Default")
 			(node
 				(ref "C310")
 				(pin "1")
@@ -15007,7 +15061,7 @@
 		(net
 			(code "17")
 			(name "/03 Si8271 isolated gate drivers, bootstrap/GHOFF1")
-			(class "Default")
+			(class "HV_SW1,Default")
 			(node
 				(ref "R304")
 				(pin "1")
@@ -15023,7 +15077,7 @@
 		(net
 			(code "18")
 			(name "/03 Si8271 isolated gate drivers, bootstrap/GHOFF2")
-			(class "Default")
+			(class "HV_SW2,Default")
 			(node
 				(ref "R313")
 				(pin "1")
@@ -15039,7 +15093,7 @@
 		(net
 			(code "19")
 			(name "/03 Si8271 isolated gate drivers, bootstrap/GHON1")
-			(class "Default")
+			(class "HV_SW1,Default")
 			(node
 				(ref "R303")
 				(pin "1")
@@ -15055,7 +15109,7 @@
 		(net
 			(code "20")
 			(name "/03 Si8271 isolated gate drivers, bootstrap/GHON2")
-			(class "Default")
+			(class "HV_SW2,Default")
 			(node
 				(ref "R312")
 				(pin "1")
@@ -15135,7 +15189,7 @@
 		(net
 			(code "25")
 			(name "/03 Si8271 isolated gate drivers, bootstrap/VDRV")
-			(class "Default")
+			(class "SUPPLY,Default")
 			(node
 				(ref "C306")
 				(pin "1")
@@ -15252,7 +15306,7 @@
 		(net
 			(code "28")
 			(name "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/+3V3_REF")
-			(class "Default")
+			(class "SUPPLY,Default")
 			(node
 				(ref "C436")
 				(pin "1")
@@ -15357,7 +15411,7 @@
 		(net
 			(code "33")
 			(name "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV01")
-			(class "Default")
+			(class "HV_MID,Default")
 			(node
 				(ref "R421")
 				(pin "2")
@@ -15372,7 +15426,7 @@
 		(net
 			(code "34")
 			(name "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV02")
-			(class "Default")
+			(class "HV_MID,Default")
 			(node
 				(ref "R422")
 				(pin "2")
@@ -15413,7 +15467,7 @@
 		(net
 			(code "36")
 			(name "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV11")
-			(class "Default")
+			(class "HV_MID,Default")
 			(node
 				(ref "R426")
 				(pin "2")
@@ -15428,7 +15482,7 @@
 		(net
 			(code "37")
 			(name "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV12")
-			(class "Default")
+			(class "HV_MID,Default")
 			(node
 				(ref "R427")
 				(pin "2")
@@ -15469,7 +15523,7 @@
 		(net
 			(code "39")
 			(name "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV21")
-			(class "Default")
+			(class "HV_MID,Default")
 			(node
 				(ref "R431")
 				(pin "2")
@@ -15484,7 +15538,7 @@
 		(net
 			(code "40")
 			(name "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV22")
-			(class "Default")
+			(class "HV_MID,Default")
 			(node
 				(ref "R432")
 				(pin "2")
@@ -15525,7 +15579,7 @@
 		(net
 			(code "42")
 			(name "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV31")
-			(class "Default")
+			(class "HV_MID,Default")
 			(node
 				(ref "R436")
 				(pin "2")
@@ -15540,7 +15594,7 @@
 		(net
 			(code "43")
 			(name "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV32")
-			(class "Default")
+			(class "HV_MID,Default")
 			(node
 				(ref "R437")
 				(pin "2")
@@ -15581,7 +15635,7 @@
 		(net
 			(code "45")
 			(name "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV41")
-			(class "Default")
+			(class "HV_MID,Default")
 			(node
 				(ref "R441")
 				(pin "2")
@@ -15596,7 +15650,7 @@
 		(net
 			(code "46")
 			(name "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV42")
-			(class "Default")
+			(class "HV_MID,Default")
 			(node
 				(ref "R442")
 				(pin "2")
@@ -15637,7 +15691,7 @@
 		(net
 			(code "48")
 			(name "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV51")
-			(class "Default")
+			(class "HV_MID,Default")
 			(node
 				(ref "R446")
 				(pin "2")
@@ -15652,7 +15706,7 @@
 		(net
 			(code "49")
 			(name "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV52")
-			(class "Default")
+			(class "HV_MID,Default")
 			(node
 				(ref "R447")
 				(pin "2")
@@ -16001,7 +16055,7 @@
 		(net
 			(code "63")
 			(name "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/KS0N")
-			(class "Default")
+			(class "KELVIN,Default")
 			(node
 				(ref "NT402")
 				(pin "2")
@@ -16017,7 +16071,7 @@
 		(net
 			(code "64")
 			(name "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/KS0P")
-			(class "Default")
+			(class "KELVIN,Default")
 			(node
 				(ref "NT401")
 				(pin "2")
@@ -16033,7 +16087,7 @@
 		(net
 			(code "65")
 			(name "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/KS1N")
-			(class "Default")
+			(class "KELVIN,Default")
 			(node
 				(ref "NT404")
 				(pin "2")
@@ -16049,7 +16103,7 @@
 		(net
 			(code "66")
 			(name "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/KS1P")
-			(class "Default")
+			(class "KELVIN,Default")
 			(node
 				(ref "NT403")
 				(pin "2")
@@ -16065,7 +16119,7 @@
 		(net
 			(code "67")
 			(name "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/KS2N")
-			(class "Default")
+			(class "KELVIN,Default")
 			(node
 				(ref "NT406")
 				(pin "2")
@@ -16081,7 +16135,7 @@
 		(net
 			(code "68")
 			(name "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/KS2P")
-			(class "Default")
+			(class "KELVIN,Default")
 			(node
 				(ref "NT405")
 				(pin "2")
@@ -16097,7 +16151,7 @@
 		(net
 			(code "69")
 			(name "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/KS3N")
-			(class "Default")
+			(class "KELVIN,Default")
 			(node
 				(ref "NT408")
 				(pin "2")
@@ -16113,7 +16167,7 @@
 		(net
 			(code "70")
 			(name "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/KS3P")
-			(class "Default")
+			(class "KELVIN,Default")
 			(node
 				(ref "NT407")
 				(pin "2")
@@ -16505,7 +16559,7 @@
 		(net
 			(code "89")
 			(name "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/VREF")
-			(class "Default")
+			(class "SUPPLY,Default")
 			(node
 				(ref "C430")
 				(pin "1")
@@ -16783,7 +16837,7 @@
 		(net
 			(code "101")
 			(name "B_P")
-			(class "Default")
+			(class "HV_RAW,Default")
 			(node
 				(ref "C101")
 				(pin "1")
@@ -16830,7 +16884,7 @@
 		(net
 			(code "102")
 			(name "GH1")
-			(class "Default")
+			(class "HV_SW1,Default")
 			(node
 				(ref "C304")
 				(pin "1")
@@ -16861,7 +16915,7 @@
 		(net
 			(code "103")
 			(name "GH2")
-			(class "Default")
+			(class "HV_SW2,Default")
 			(node
 				(ref "C312")
 				(pin "1")
@@ -16954,7 +17008,7 @@
 		(net
 			(code "106")
 			(name "GND")
-			(class "Default")
+			(class "SUPPLY,Default")
 			(node
 				(ref "C301")
 				(pin "2")
@@ -17418,7 +17472,7 @@
 		(net
 			(code "107")
 			(name "GND_STAR")
-			(class "Default")
+			(class "PWR,Default")
 			(node
 				(ref "C106")
 				(pin "1")
@@ -17532,7 +17586,7 @@
 		(net
 			(code "109")
 			(name "IC1")
-			(class "Default")
+			(class "PWR,Default")
 			(node
 				(ref "C202")
 				(pin "2")
@@ -17558,7 +17612,7 @@
 		(net
 			(code "110")
 			(name "IC2")
-			(class "Default")
+			(class "PWR,Default")
 			(node
 				(ref "C207")
 				(pin "2")
@@ -17584,7 +17638,7 @@
 		(net
 			(code "111")
 			(name "IS1")
-			(class "Default")
+			(class "PWR,Default")
 			(node
 				(ref "C308")
 				(pin "2")
@@ -17616,7 +17670,7 @@
 		(net
 			(code "112")
 			(name "IS2")
-			(class "Default")
+			(class "PWR,Default")
 			(node
 				(ref "C316")
 				(pin "2")
@@ -17732,7 +17786,7 @@
 		(net
 			(code "116")
 			(name "PGND")
-			(class "Default")
+			(class "PWR,Default")
 			(node
 				(ref "C101")
 				(pin "2")
@@ -17755,6 +17809,11 @@
 			)
 			(node
 				(ref "C105")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C107")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -17986,7 +18045,7 @@
 		(net
 			(code "121")
 			(name "SW1")
-			(class "Default")
+			(class "HV_SW1,Default")
 			(node
 				(ref "C302")
 				(pin "2")
@@ -18035,7 +18094,7 @@
 		(net
 			(code "122")
 			(name "SW2")
-			(class "Default")
+			(class "HV_SW2,Default")
 			(node
 				(ref "C310")
 				(pin "2")
@@ -18084,7 +18143,7 @@
 		(net
 			(code "123")
 			(name "UC1")
-			(class "Default")
+			(class "HV_OUT,Default")
 			(node
 				(ref "C202")
 				(pin "1")
@@ -18116,7 +18175,7 @@
 		(net
 			(code "124")
 			(name "UC2")
-			(class "Default")
+			(class "HV_OUT,Default")
 			(node
 				(ref "C207")
 				(pin "1")
@@ -18148,7 +18207,7 @@
 		(net
 			(code "125")
 			(name "UIN")
-			(class "Default")
+			(class "HV_RAW,Default")
 			(node
 				(ref "C104")
 				(pin "1")
@@ -18156,6 +18215,11 @@
 			)
 			(node
 				(ref "C105")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C107")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -18206,7 +18270,7 @@
 		(net
 			(code "126")
 			(name "V_ANODE")
-			(class "Default")
+			(class "HV_OUT,Default")
 			(node
 				(ref "C204")
 				(pin "1")
@@ -18243,7 +18307,7 @@
 		(net
 			(code "127")
 			(name "V_SCREEN")
-			(class "Default")
+			(class "HV_OUT,Default")
 			(node
 				(ref "C209")
 				(pin "1")
