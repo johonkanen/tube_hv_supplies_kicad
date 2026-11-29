@@ -340,5 +340,15 @@ Blocks (all plate face B unless noted):
   barrel's surface ends; (b) more placement work: move the driver input parts and Kelvin resistors off the bands
   and draw the Kelvin pairs by script (an estimated several more chain runs); (c) route the last opens by hand in
   KiCad and replay them as a script step.
+- **Option (a) checked and not taken (2026-11-29, user chose (a); `rev4/tools/via_map.py` on
+  `build/route/03_hvsmall.kicad_pcb`, i.e. after the HV routing):** in x 630-677 / y 45-127 (3854 mm2) the
+  via-forbidden area is 2374 mm2 now and 2313 mm2 with (a) (-3 %). A through via's barrel still ends on F and B,
+  and the bands come from F / B HV copper (851 of 945 HV track segments are on F), so removing the inner pads only
+  frees the area round the few In2 / In3 HV runs. KiCadRoutingTools also has no model of vias with removed pads
+  (it prices every via on every layer), so (a) would need router work as well. Tenting / plugging the vias on both
+  faces and counting the via ends as coated (IPC-2221B B4, 301-500 V 0.8 mm to the masked HV tracks, exposed HV
+  pads still 2.5 mm) gives 1876 mm2 (-21 %), but treats solder mask as a permanent coating: a change of the
+  clearance basis (B2, uncoated), not made. Rules and board unchanged; back to the user for (b) / (c) or the
+  tented basis.
 - **Also noted:** the router places some vias in pads (53 in run 4's analog step log: C103, C201, C302, C310 ...):
   via-in-pad needs filling at the fab or a cleanup step (fab_fixes) before ordering.
