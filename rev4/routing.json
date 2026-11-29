@@ -1,0 +1,217 @@
+{
+  "_comment": "HV supplies rev 4 (6 layers: F / In2 / In3 / B signal, In1 / In4 = GND planes under the low-voltage area only, poured at the pour step). Read by rev4/tools/route_chain.sh; groups written by tools/route_groups.py.",
+  "project": "kicad/tube_hv_supplies_rev4",
+  "krt": "~/dev/KiCadRoutingTools",
+  "route_args": [
+    "--layers",
+    "F.Cu",
+    "In2.Cu",
+    "In3.Cu",
+    "B.Cu",
+    "--track-width",
+    "0.25",
+    "--via-size",
+    "0.6",
+    "--via-drill",
+    "0.3",
+    "--clearance",
+    "0.2",
+    "--grid-step",
+    "0.05",
+    "--board-edge-clearance",
+    "0.5",
+    "--fab-tier",
+    "standard",
+    "--escalation",
+    "off",
+    "--no-fix-drc-settings"
+  ],
+  "default_layer_costs": [
+    1,
+    1.5,
+    1.5,
+    2
+  ],
+  "planes": {
+    "In1.Cu": [
+      "GND"
+    ],
+    "In4.Cu": [
+      "GND"
+    ]
+  },
+  "signal_layers": [
+    "F.Cu",
+    "In2.Cu",
+    "In3.Cu",
+    "B.Cu"
+  ],
+  "power_nets": [
+    "PGND",
+    "GND_STAR",
+    "*/GND",
+    "GND",
+    "+3V3",
+    "+12V",
+    "VDRV",
+    "*/CHASSIS"
+  ],
+  "groups": {
+    "hvpow": [
+      "/01 Raw HV input, RAW_SS feeds (links), input filter, power star, fault network, bleeder/RAW_SS1",
+      "/01 Raw HV input, RAW_SS feeds (links), input filter, power star, fault network, bleeder/RAW_SS2",
+      "B_P",
+      "IC1",
+      "IC2",
+      "UC1",
+      "UC2",
+      "UIN",
+      "V_ANODE",
+      "V_SCREEN"
+    ],
+    "hvsmall": [
+      "/01 Raw HV input, RAW_SS feeds (links), input filter, power star, fault network, bleeder/BLD1",
+      "/01 Raw HV input, RAW_SS feeds (links), input filter, power star, fault network, bleeder/LED_RAW",
+      "/02 Two synchronous bucks: V_ANODE and V_SCREEN power stages and filters/BL1",
+      "/02 Two synchronous bucks: V_ANODE and V_SCREEN power stages and filters/BL2",
+      "/02 Two synchronous bucks: V_ANODE and V_SCREEN power stages and filters/CD1",
+      "/02 Two synchronous bucks: V_ANODE and V_SCREEN power stages and filters/CD2",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV01",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV02",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV11",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV12",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV21",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV22",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV31",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV32",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV41",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV42",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV51",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV52"
+    ],
+    "ground": [
+      "/01 Raw HV input, RAW_SS feeds (links), input filter, power star, fault network, bleeder/BR_DC",
+      "/01 Raw HV input, RAW_SS feeds (links), input filter, power star, fault network, bleeder/CHASSIS",
+      "PGND"
+    ],
+    "star": [
+      "GND_STAR"
+    ],
+    "gate": [
+      "/03 Si8271 isolated gate drivers, bootstrap/BOOT1",
+      "/03 Si8271 isolated gate drivers, bootstrap/BOOT2",
+      "/03 Si8271 isolated gate drivers, bootstrap/BS1",
+      "/03 Si8271 isolated gate drivers, bootstrap/BS2",
+      "/03 Si8271 isolated gate drivers, bootstrap/GHOFF1",
+      "/03 Si8271 isolated gate drivers, bootstrap/GHOFF2",
+      "/03 Si8271 isolated gate drivers, bootstrap/GHON1",
+      "/03 Si8271 isolated gate drivers, bootstrap/GHON2",
+      "/03 Si8271 isolated gate drivers, bootstrap/GLOFF1",
+      "/03 Si8271 isolated gate drivers, bootstrap/GLOFF2",
+      "/03 Si8271 isolated gate drivers, bootstrap/GLON1",
+      "/03 Si8271 isolated gate drivers, bootstrap/GLON2",
+      "GH1",
+      "GH2",
+      "GL1",
+      "GL2",
+      "IS1",
+      "IS2",
+      "SW1",
+      "SW2"
+    ],
+    "boost": [
+      "/03 Si8271 isolated gate drivers, bootstrap/VDRV",
+      "/03 Si8271 isolated gate drivers, bootstrap/VDRV_FB",
+      "/03 Si8271 isolated gate drivers, bootstrap/VDRV_SW"
+    ],
+    "kelvin": [
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/KS0N",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/KS0P",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/KS1N",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/KS1P",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/KS2N",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/KS2P",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/KS3N",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/KS3P"
+    ],
+    "analog": [
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/+3V3_REF",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/ADRV1",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/ADRV2",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/AIN1",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/AIN2",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV03",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV13",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV23",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV33",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV43",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/DV53",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/IA0N",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/IA0P",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/IA1N",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/IA1P",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/IA2N",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/IA2P",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/IA3N",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/IA3P",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/I_IC1",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/I_IC2",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/I_IL1",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/I_IL2",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/MID",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/MID_DIV",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/MID_FB",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/MUXO1",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/MUXO2",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/MX_IC1",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/MX_IC2",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/MX_IL1",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/MX_IL2",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/MX_VA",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/MX_VR1",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/MX_VR2",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/MX_VS",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/MX_VU1",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/MX_VU2",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/VREF",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/V_VA",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/V_VR1",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/V_VR2",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/V_VS",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/V_VU1",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/V_VU2"
+    ],
+    "spi": [
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/SDOL1",
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/SDOL2",
+      "ADC_CS",
+      "ADC_SCK",
+      "ADC_SCK_RET",
+      "ADC_SDO1",
+      "ADC_SDO2",
+      "MUX_A0",
+      "MUX_A1",
+      "MUX_A2"
+    ],
+    "pour": [
+      "+12V",
+      "+3V3",
+      "GND"
+    ],
+    "lv": [
+      "/04 Shunt amplifiers, dividers, 2 x TMUX1308 + ADS7056, REF3030/SPARE_O",
+      "HV_ENABLE",
+      "PWM_H1",
+      "PWM_H2",
+      "PWM_L1",
+      "PWM_L2"
+    ]
+  },
+  "fab": {
+    "via": [
+      0.6,
+      0.3
+    ],
+    "fiducials_per_side": 0
+  }
+}

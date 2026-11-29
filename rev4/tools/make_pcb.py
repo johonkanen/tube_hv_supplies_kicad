@@ -3,6 +3,7 @@
 notes) from the schematic netlist (rev3/tools/make_pcb.py adapted; its helpers are reused unchanged).
 
     tools/p2k/bin/kipy rev4/tools/make_pcb.py [OUT.kicad_pcb]      (default rev4/build/layout/00_placed.kicad_pcb)
+    tools/p2k/bin/kipy rev4/tools/make_pcb.py --zones IN OUT       (add the pours of ZONES, fill; route chain)
 
 Frame: every position below is in the chassis frame (D748 top plate, mm: x from the left along the front, y from
 the front panel's inner face to the rear). KiCad x = chassis x - 525, KiCad y = chassis y - 30 (as rev3). The board
@@ -48,6 +49,10 @@ OUTLINE = [(BX0, BY0), (BX1, BY0), (BX1, BY1), (BX0, BY1)]
 HOLES = {"H101": (630.5, 113.5), "H102": (566.0, 43.0), "H103": (566.0, 123.0), "H104": (642.0, 43.5)}
 TAB_SCREWS = []
 # cable ties of the standing toroids: through the slots, along the plate face between them (no B parts there)
+# Low-voltage area (measurement block, J1): no HV copper on any layer, so the GND planes on In1 / In4 (next to F and
+# B, about 0.2 mm of prepreg away) can lie under it without facing HV through thin dielectric. West of the divider
+# rows' low ends (x 585.6), between R102 (B_P / RAW_SS2, y 52) and J201 (V_ANODE, y 118.5).
+LV_AREA = (562.0, 56.5, 584.5, 114.5)
 TIE_BANDS = [(633.5, 107.3, 656.5, 111.3), (633.5, 72.3, 656.5, 76.3)]
 RESERVED = [("B", b) for b in TIE_BANDS]
 WALL_X = 678.0
@@ -281,6 +286,7 @@ def dru():
     a6 = _or("(A.memberOfFootprint('{0}') && B.memberOfFootprint('{0}'))", A6_PARTS)
     pf = _or("(A.intersectsArea('PF_{0}') && B.intersectsArea('PF_{0}'))", TO220)
     pfe = _or("A.memberOfFootprint('{0}')", TO220)
+    pfa = _or("A.intersectsArea('PF_{0}')", TO220)
     tops = " || ".join(f"(A.NetName == '*{s}' && B.NetName == '*/DV{i}1')" for i, s in
                        enumerate(["V_ANODE", "UC1", "V_SCREEN", "UC2", "B_P", "UIN"]))
     return f"""(version 1)
@@ -291,7 +297,7 @@ def dru():
 #   CTI >= 175): 500 V working -> 2.5 mm, 250 V -> 1.25 mm; the clearance rules give the same surface distance.
 # Working voltages: raw rail <= 450 V (HV_RAW), switch nodes 0-450 V with their floating gate drive (HV_SW1 /
 #   HV_SW2), outputs and first-stage nodes 0-430 V (HV_OUT). No hardware trips (PLAN D2).
-# 4 layers, 0.2 / 0.2 mm, 0.6 / 0.3 mm vias.
+# 6 layers (In1 / In4 GND planes only under the LV area), 0.2 / 0.2 mm, 0.6 / 0.3 mm vias.
 
 (rule "HV to anything (B2, 301-500 V)"
   (condition "({hv}) && A.NetName != B.NetName")
@@ -320,6 +326,10 @@ def dru():
 # exceptions, last so they win
 (rule "TO-220 leads at the east edge: the air gap that matters is pad to the wall (>= 2.5 mm), not to the edge"
   (condition "{pfe}")
+  (constraint edge_clearance (min 1.0mm)))
+
+(rule "copper inside a TO-220 pin field (the stub into a lead pad ends inside the pad: same edge distance)"
+  (condition "{pfa}")
   (constraint edge_clearance (min 1.0mm)))
 
 (rule "terminations inside one part (IPC A6, 0.8 mm)"
@@ -751,7 +761,10 @@ def note(board, s, x, y, size=1.2, layer=pcbnew.Cmts_User, mirror=False):
     board.Add(t)
 
 
-def rule_area(board, pts, layers=(pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu), tracks=True, vias=True, pads=False, fps=False,
+CU = (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.In3_Cu, pcbnew.In4_Cu, pcbnew.B_Cu)
+
+
+def rule_area(board, pts, layers=CU, tracks=True, vias=True, pads=False, fps=False,
               fill=True, name=None):
     z = pcbnew.ZONE(board)
     z.SetIsRuleArea(True)
@@ -793,11 +806,57 @@ def keepouts(board, fps):
     for ref, (x, y) in HOLES.items():
         if ref != "H101":
             rule_area(board, circle_pts(x, y, 4.0))
+    # toroid tie slots (NPTH 1.6 x 4.0 mm): the router does not see the oval holes; keep its copper 0.5 mm off
+    for f in fps.values():
+        for p in f.Pads():
+            if p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH and p.GetDrillSizeX() != p.GetDrillSizeY():
+                x, y = cpos(p.GetPosition())
+                hx, hy = T(p.GetDrillSizeX()) / 2 + 0.5, T(p.GetDrillSizeY()) / 2 + 0.5
+                if abs(p.GetOrientationDegrees()) % 180 == 90:
+                    hx, hy = hy, hx
+                rule_area(board, rect_pts(x - hx, y - hy, x + hx, y + hy))
     # TO-220 pin fields (named areas for the A6 rule), both sides of the lead row
     for ref in TO220:
         ys = [cpos(p.GetPosition())[1] for p in fps[ref].Pads()]
         rule_area(board, rect_pts(TO_X - 3.0, min(ys) - 1.5, TO_X + 2.0, max(ys) + 1.5), tracks=False, vias=False,
                   fill=False, name=f"PF_{ref}")
+
+
+def hv_keepouts(board):
+    """Polygons on User.2 that the router's HV steps keep out of (--keepout): the LV area and 6.2 mm around each
+    non-plated standoff (4.0 mm from the hole edge, rule 'HV to the standoff holes'). Not a DRC rule: the DRC rules
+    grade the result."""
+    shape_poly(board, rect_pts(*LV_AREA), pcbnew.User_2, 0.1, fill=True)
+    for ref, (x, y) in HOLES.items():
+        if ref != "H101":
+            shape_poly(board, circle_pts(x, y, 6.2), pcbnew.User_2, 0.1, fill=True)
+
+
+# ---------------------------------------------------------------- pours (after routing)
+# (net, layer, priority, polygon). The DRC rules keep every pour 2.5 mm from HV copper on its own layer; the
+# inner planes stay inside LV_AREA so no HV copper lies across the thin prepreg from them.
+ZONES = [("GND", pcbnew.In1_Cu, 1, rect_pts(*LV_AREA)),
+         ("GND", pcbnew.In4_Cu, 1, rect_pts(*LV_AREA))]
+
+
+def add_zones(board):
+    nets = board.GetNetsByName()
+    for name, layer, prio, poly in ZONES:
+        z = pcbnew.ZONE(board)
+        z.SetLayer(layer)
+        z.SetNet(nets[name])
+        z.SetAssignedPriority(prio)
+        z.SetMinThickness(mm(0.3))
+        z.SetLocalClearance(mm(0.3))
+        z.SetThermalReliefGap(mm(0.5))
+        z.SetThermalReliefSpokeWidth(mm(0.5))
+        z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+        z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+        o = z.Outline()
+        o.NewOutline()
+        for x, y in poly:
+            o.Append(mm(x - OX), mm(y - OY))
+        board.Add(z)
 
 
 def tie_bands(board):
@@ -865,11 +924,21 @@ for _g in GROUPS.values():
 
 
 def main():
+    if "--zones" in sys.argv:
+        i = sys.argv.index("--zones")
+        src, dst = sys.argv[i + 1], sys.argv[i + 2]
+        b = pcbnew.LoadBoard(src)
+        add_zones(b)
+        zones = b.Zones()
+        pcbnew.ZONE_FILLER(b).Fill(zones)
+        pcbnew.SaveBoard(dst, b)
+        print(f"{dst}: zones added and filled")
+        return
     out = sys.argv[1] if len(sys.argv) > 1 else OUT
     os.makedirs(os.path.dirname(out), exist_ok=True)
     project_settings()
     board = pcbnew.NewBoard(out)
-    board.SetCopperLayerCount(4)
+    board.SetCopperLayerCount(6)
     ds = board.GetDesignSettings()
     ds.SetBoardThickness(mm(1.6))
     ds.m_TrackMinWidth = mm(0.2)
@@ -935,6 +1004,7 @@ def main():
         place_at(fps[ref], "B", 690 + 10 * (i % 4), 50 + 10 * (i // 4), 0)
     keepouts(board, fps)
     tie_bands(board)
+    hv_keepouts(board)
     notes(board, fps)
     silk_refs(board)
     small_fab_text(board)

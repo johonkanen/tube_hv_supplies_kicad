@@ -6,7 +6,7 @@
 #   CTI >= 175): 500 V working -> 2.5 mm, 250 V -> 1.25 mm; the clearance rules give the same surface distance.
 # Working voltages: raw rail <= 450 V (HV_RAW), switch nodes 0-450 V with their floating gate drive (HV_SW1 /
 #   HV_SW2), outputs and first-stage nodes 0-430 V (HV_OUT). No hardware trips (PLAN D2).
-# 4 layers, 0.2 / 0.2 mm, 0.6 / 0.3 mm vias.
+# 6 layers (In1 / In4 GND planes only under the LV area), 0.2 / 0.2 mm, 0.6 / 0.3 mm vias.
 
 (rule "HV to anything (B2, 301-500 V)"
   (condition "(A.NetClass == 'HV_RAW' || A.NetClass == 'HV_SW1' || A.NetClass == 'HV_SW2' || A.NetClass == 'HV_OUT') && A.NetName != B.NetName")
@@ -35,6 +35,10 @@
 # exceptions, last so they win
 (rule "TO-220 leads at the east edge: the air gap that matters is pad to the wall (>= 2.5 mm), not to the edge"
   (condition "A.memberOfFootprint('Q201') || A.memberOfFootprint('Q202') || A.memberOfFootprint('Q203') || A.memberOfFootprint('Q204')")
+  (constraint edge_clearance (min 1.0mm)))
+
+(rule "copper inside a TO-220 pin field (the stub into a lead pad ends inside the pad: same edge distance)"
+  (condition "A.intersectsArea('PF_Q201') || A.intersectsArea('PF_Q202') || A.intersectsArea('PF_Q203') || A.intersectsArea('PF_Q204')")
   (constraint edge_clearance (min 1.0mm)))
 
 (rule "terminations inside one part (IPC A6, 0.8 mm)"
