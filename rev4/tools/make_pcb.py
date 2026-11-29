@@ -42,8 +42,10 @@ OX, OY = 525.0, 30.0                     # chassis -> KiCad offset
 BX0, BY0, BX1, BY1 = 562.0, 39.0, 677.0, 127.0
 OUTLINE = [(BX0, BY0), (BX1, BY0), (BX1, BY1), (BX0, BY1)]
 # H101 plated: the chassis bond of the fault / RF network (D102 || C106 || R106), next to it. The east edge is
-# held by the four TO-220s screwed to the wall; H104 takes the B_P / B_N tab insertion force.
-HOLES = {"H101": (630.5, 113.5), "H102": (566.0, 43.0), "H103": (566.0, 123.0), "H104": (668.0, 42.5)}
+# held by the four TO-220s screwed to the wall; H104 takes the B_P / B_N tab insertion force. H104 sits between the
+# J101 tabs, west of B_N (was (668, 42.5): moved 2026-11-28 to free the plate face at Q204's gate for U304; between
+# the tabs the screw head would hit the receptacles).
+HOLES = {"H101": (630.5, 113.5), "H102": (566.0, 43.0), "H103": (566.0, 123.0), "H104": (642.0, 43.5)}
 TAB_SCREWS = []
 # cable ties of the standing toroids: through the slots, along the plate face between them (no B parts there)
 TIE_BANDS = [(633.5, 107.3, 656.5, 111.3), (633.5, 72.3, 656.5, 76.3)]
@@ -67,12 +69,18 @@ PADS = {
     "J1": ("F", {"1": (566.37, 108.86), "40": (565.10, 84.73)}),   # facing the control board's J11
     # input: B_P bulk, input inductor, UIN bulk between the high-side collectors, UIN film
     "C101": ("F", {"1": (627.25, 47.5), "2": (634.75, 47.5)}),
-    "C102": ("F", {"1": (660.25, 66.0), "2": (667.75, 66.0)}),
-    "L101": ("F", {"1": (656.0, 53.8), "2": (661.0, 53.8)}),
-    "C104": ("F", {"1": (660.25, 84.0), "2": (667.75, 84.0)}),
-    "C105": ("F", {"1": (661.75, 95.5), "2": (661.75, 118.0)}),
-    "R103": ("F", {"1": (612.0, 43.5), "2": (612.0, 51.12)}),     # UIN bleeder, front strip
-    "R104": ("F", {"1": (619.0, 51.12), "2": (619.0, 43.5)}),
+    # C102 / C104 1.7-1.95 mm west of the stage-0 spots and C102 1 mm rearward, C105 4 mm rearward (2026-11-28):
+    # their PGND / UIN pads sat in the gate-drive strip behind the TO-220s. C102 / C104 now against the L203 / L101
+    # courtyards; C105 cannot go west (L201's cable-tie slot), rearward its UIN pad meets Q201's collector
+    "C102": ("F", {"1": (658.55, 67.0), "2": (666.05, 67.0)}),
+    # L101 turned 90 deg (2026-11-28; same body spot): pads along y open an LV column west of it for U402
+    "L101": ("F", {"1": (658.5, 51.3), "2": (658.5, 56.3)}),
+    "C104": ("F", {"1": (658.3, 84.0), "2": (665.8, 84.0)}),
+    "C105": ("F", {"1": (661.75, 99.5), "2": (661.75, 122.0)}),
+    # UIN bleeder, front strip: UIN and PGND at the south ends (2026-11-28; a UIN pad at the north end was boxed in by
+    # J102's GND pads, R104's PGND pad and the board edge), BLD1 joins the north ends
+    "R103": ("F", {"1": (612.0, 51.12), "2": (612.0, 43.5)}),
+    "R104": ("F", {"1": (619.0, 43.5), "2": (619.0, 51.12)}),
     # main inductors standing on edge (32 mm along y)
     "L201": ("F", {"1": (645.0, 117.5), "2": (645.0, 101.1)}),
     "L203": ("F", {"1": (645.0, 82.5), "2": (645.0, 66.1)}),
@@ -92,16 +100,102 @@ PADS = {
     "D102": ("F", {"1": (613.5, 86.5), "4": (628.74, 86.5)}),
     "R106": ("F", {"1": (608.0, 95.0), "2": (615.62, 95.0)}),
     "C106": ("F", {"1": (608.5, 122.0), "2": (631.0, 122.0)}),
+    # ---- gate drive (plate face B). Each driver's outputs face its gate (east); the inputs face west. The
+    # high-side SW domain (SWx, GHx, BOOTx) keeps 2.5 mm to every other net; D30x straddles the boundary.
+    # bridge 1 high side QH1 (Q201, G 97.46): U301 north of the gate, boot caps east, gate R's south
+    "C302": ("B", {"1": (671.9, 94.45), "2": (671.9, 92.55)}),        # BOOT1 / SW1
+    "C303": ("B", {"1": (673.8, 94.28), "2": (673.8, 92.72)}),
+    "D301": ("B", {"1": (672.8, 90.1), "2": (672.8, 86.1)}),          # K BOOT1 south, A BS1 north
+    "R302": ("B", {"1": (666.48, 87.2), "2": (668.12, 87.2)}),        # VDRV -> BS1
+    "R303": ("B", {"1": (668.0, 96.56), "2": (668.0, 98.38)}),        # GHON1 -> GH1
+    "R304": ("B", {"1": (670.0, 96.56), "2": (670.0, 98.38)}),        # GHOFF1 -> GH1
+    "R305": ("B", {"1": (670.0, 100.6), "2": (670.0, 102.24)}),       # GH1 - SW1 10k
+    "C304": ("B", {"1": (668.0, 100.55), "2": (668.0, 102.45)}),      # GH1 - SW1 1n
+    # bridge 1 low side QL1 (Q202, G 111.46)
+    "R308": ("B", {"1": (670.59, 107.0), "2": (672.41, 107.0)}),      # GLOFF1 -> GL1
+    "R307": ("B", {"1": (670.59, 109.0), "2": (672.41, 109.0)}),      # GLON1 -> GL1
+    "R309": ("B", {"1": (670.0, 113.0), "2": (670.0, 114.64)}),       # GL1 - IS1 10k
+    "C308": ("B", {"1": (668.0, 112.95), "2": (668.0, 114.85)}),      # GL1 - IS1 1n
+    "C306": ("B", {"1": (665.55, 113.0), "2": (663.65, 113.0)}),      # VDRV / PGND
+    "C307": ("B", {"1": (665.38, 115.0), "2": (663.82, 115.0)}),
+    # bridge 1 shunts: R201 at QL1's emitter, R202 (IC1) beside it, PGND pads together
+    "R201": ("B", {"1": (671.6, 121.0), "2": (669.36, 121.0)}),       # IS1 / PGND
+    "R202": ("B", {"1": (664.36, 121.0), "2": (666.6, 121.0)}),       # IC1 / PGND
+    # bridge 2 high side QH2 (Q203, G 63.46): U303 south of the device (C102's PGND pad is west of the gate)
+    "R313": ("B", {"1": (671.39, 70.3), "2": (673.21, 70.3)}),        # GHOFF2 -> GH2
+    "R312": ("B", {"1": (671.39, 72.3), "2": (673.21, 72.3)}),        # GHON2 -> GH2
+    "C310": ("B", {"1": (671.0, 76.0), "2": (671.0, 74.1)}),          # BOOT2 / SW2
+    "C311": ("B", {"1": (673.0, 76.0), "2": (673.0, 74.44)}),
+    "R314": ("B", {"1": (672.3, 77.8), "2": (673.94, 77.8)}),        # GH2 - SW2 10k
+    "C312": ("B", {"1": (672.05, 79.7), "2": (673.95, 79.7)}),        # GH2 - SW2 1n
+    "D302": ("B", {"1": (668.15, 77.8), "2": (668.15, 81.8)}),          # K BOOT2 north, A BS2 south
+    "R311": ("B", {"1": (672.82, 83.5), "2": (671.18, 83.5)}),        # VDRV -> BS2
+    # bridge 2 low side QL2 (Q204, G 49.46)
+    "R317": ("B", {"1": (671.79, 45.5), "2": (673.61, 45.5)}),        # GLOFF2 -> GL2
+    "R316": ("B", {"1": (671.79, 47.5), "2": (673.61, 47.5)}),        # GLON2 -> GL2
+    "R318": ("B", {"1": (670.0, 50.6), "2": (670.0, 52.24)}),         # GL2 - IS2 10k
+    "C316": ("B", {"1": (668.2, 50.45), "2": (668.2, 52.35)}),        # GL2 - IS2 1n
+    "C314": ("B", {"1": (667.95, 41.9), "2": (666.05, 41.9)}),        # VDRV / PGND
+    "C315": ("B", {"1": (669.52, 41.9), "2": (671.08, 41.9)}),
+    # bridge 2 shunts: R206 at QL2's emitter, R207 (IC2) west of it
+    "R206": ("B", {"1": (671.3, 57.65), "2": (669.06, 57.65)}),         # IS2 / PGND
+    "R207": ("B", {"1": (664.76, 60.0), "2": (667.0, 60.0)}),         # IC2 / PGND
+    # bleeders (2512, B) in pairs between the middle column's THT rows, next to C210 / C205
+    "R209": ("B", {"1": (620.46, 67.5), "2": (614.54, 67.5)}),        # V_SCREEN -> BL2
+    "R210": ("B", {"1": (612.56, 67.5), "2": (606.64, 67.5)}),        # BL2 -> GND_STAR
+    "R204": ("B", {"1": (620.46, 101.0), "2": (614.54, 101.0)}),      # V_ANODE -> BL1
+    "R205": ("B", {"1": (612.56, 101.0), "2": (606.64, 101.0)}),      # BL1 -> GND_STAR
+    # UIN 1 nF HV caps on the plate face alongside C104's pads (UIN bulk between the two high sides); the
+    # collectors themselves are boxed in by the gate / emitter pads
+    "C206": ("B", {"1": (660.0, 83.5), "2": (664.1, 83.5)}),
+    "C201": ("B", {"1": (660.0, 87.5), "2": (664.1, 87.5)}),
+    # ---- HV dividers (B): each output chain is a row running west from its film's HV pin (HV end east), the
+    # DVx3 end at x 585.6 next to its buffer; the two RAW chains share the band between UC2 and UC1, fed from the east
+    # (B_P / UIN trunk entering between the film pins), U405 at their low ends
+    "R431": ("B", {"1": (597.90, 59.5), "2": (594.98, 59.5)}),
+    "R432": ("B", {"1": (593.20, 59.5), "2": (590.28, 59.5)}),
+    "R433": ("B", {"1": (588.50, 59.5), "2": (585.58, 59.5)}),
+    "R436": ("B", {"1": (597.90, 75.5), "2": (594.98, 75.5)}),
+    "R437": ("B", {"1": (593.20, 75.5), "2": (590.28, 75.5)}),
+    "R438": ("B", {"1": (588.50, 75.5), "2": (585.58, 75.5)}),
+    "R426": ("B", {"1": (597.90, 90.0), "2": (594.98, 90.0)}),
+    "R427": ("B", {"1": (593.20, 90.0), "2": (590.28, 90.0)}),
+    "R428": ("B", {"1": (588.50, 90.0), "2": (585.58, 90.0)}),
+    "R421": ("B", {"1": (597.90, 104.5), "2": (594.98, 104.5)}),
+    "R422": ("B", {"1": (593.20, 104.5), "2": (590.28, 104.5)}),
+    "R423": ("B", {"1": (588.50, 104.5), "2": (585.58, 104.5)}),
+    "R441": ("B", {"1": (596.50, 80.0), "2": (593.58, 80.0)}),
+    "R442": ("B", {"1": (591.80, 80.0), "2": (588.88, 80.0)}),
+    "R443": ("B", {"1": (587.10, 80.0), "2": (584.18, 80.0)}),
+    "R446": ("B", {"1": (596.50, 85.5), "2": (593.58, 85.5)}),
+    "R447": ("B", {"1": (591.80, 85.5), "2": (588.88, 85.5)}),
+    "R448": ("B", {"1": (587.10, 85.5), "2": (584.18, 85.5)}),
 }
 AT = {
     "J202": ("F", 600.0, 121.0, 90),
     # second-stage 100 uH (SMD, plate side) between the toroids, pad 1 (UC) toward the toroid's UC pad
-    "L202": ("B", 643.0, 93.0, 90), "L204": ("B", 642.5, 57.5, 90),
+    "L202": ("B", 643.0, 93.0, 90), "L204": ("B", 640.5, 57.5, 90),   # L204 2 mm west (2026-11-28): core clearance to U402
     "NT101": ("B", 624.0, 57.0, 0),
     # RAW_SS links (0 ohm 2512, interfaces.md 4.2), plate side next to their tabs
     "R101": ("B", 597.0, 52.0, 0), "R102": ("B", 579.0, 52.0, 0),
+    # gate drivers (SOIC-8 on B at rot 0: pins 1-4 west, 5-8 east with 5 north)
+    "U301": ("B", 666.5, 92.5, 0), "U302": ("B", 666.0, 108.5, 0),
+    "U303": ("B", 666.0, 73.5, 0), "U304": ("B", 667.2, 46.5, 0),
+    # current amplifiers next to their shunts
+    "U401": ("B", 655.5, 119.5, 270), "U402": ("B", 652.1, 61.0, 90),
+    # measurement block (B, between the film pins and next to J1): buffers between their chains, muxes west of
+    # them, the ADC driver and ADCs at J1's SPI pins
+    "U404": ("B", 583.0, 67.5, 270), "U410": ("B", 577.0, 67.5, 90),
+    "U405": ("B", 580.5, 82.75, 270),
+    "U403": ("B", 583.0, 97.25, 90), "U407": ("B", 577.0, 97.25, 90),
+    "U408": ("B", 570.0, 92.6, 90), "U411": ("B", 569.6, 98.4, 0), "U409": ("B", 569.6, 101.9, 0),
 }
-KELVIN = {}
+# Kelvin net ties on the shunt pads: ref -> (shunt, pad, side of the pad it leaves from, coordinate along that side)
+KELVIN = {"NT401": ("R201", "1", "-y", 671.3), "NT402": ("R201", "2", "-y", 669.65),
+          "NT403": ("R202", "1", "-y", 664.65), "NT404": ("R202", "2", "-y", 666.3),
+          "NT501": ("R202", "2", "+y", 666.3),                          # GND - PGND, the one tie
+          "NT405": ("R206", "1", "+y", 670.9), "NT406": ("R206", "2", "+y", 669.35),
+          "NT407": ("R207", "1", "+y", 665.05), "NT408": ("R207", "2", "+y", 666.7)}
 for _r, (_x, _y) in HOLES.items():
     AT[_r] = ("F", _x, _y, 0)
 
@@ -112,35 +206,49 @@ def _refs(prefix, nums):
 
 # packed groups: name -> (zones [(side, x0, y0, x1, y1)], refs). ICs first: their passives follow them.
 GROUPS = {}
-EAST_R = [("B", 650.0, 99.5, 672.6, 126.5), ("B", 636.5, 111.5, 650.0, 126.5)]
-EAST_F = [("B", 650.0, 39.5, 672.6, 76.0), ("B", 636.5, 39.5, 650.0, 50.0), ("B", 636.5, 64.5, 650.0, 72.2)]
-EAST_M = [("B", 650.0, 76.0, 672.6, 99.5), ("B", 636.5, 76.4, 650.0, 85.0)]
-GROUPS["boost"] = (EAST_M, ["U305", "L301", "D303", "C317", "C319", "C318", "R319", "R320", "NT501"])
-GROUPS["drv1"] = (EAST_R + EAST_M, ["U301", "U302", "C201", "R201", "R202", "U401", "R303", "R304", "R305", "C304", "D301",
-                                     "C302", "C303", "R302", "C301", "R301", "R307", "R308", "R309", "C308", "C305",
-                                     "R306", "C306", "C307", "NT401", "NT402", "NT403", "NT404", "R401", "R402",
-                                     "R403", "R404", "R406", "R407", "R408", "R409", "C401", "C402", "C405", "C406",
-                                     "C403"])
-GROUPS["drv2"] = (EAST_F + EAST_M + EAST_R, ["U303", "U304", "C206", "C103", "R206", "R207", "U402", "R312", "R313", "R314", "C312", "D302",
-                                     "C310", "C311", "R311", "C309", "R310", "R316", "R317", "R318", "C316", "C313",
-                                     "R315", "C314", "C315", "NT405", "NT406", "NT407", "NT408", "R411",
-                                     "R412", "R413", "R414", "R416", "R417", "R418", "R419", "C408", "C409", "C412",
-                                     "C413", "C410"])
-MEAS = [("B", 576.5, 56.5, 598.0, 116.5), ("B", 562.5, 62.5, 576.0, 80.5), ("B", 567.0, 80.5, 576.5, 116.5),
-        ("B", 603.0, 66.0, 636.0, 72.0), ("B", 603.0, 77.0, 621.0, 101.0),
-        ("B", 621.0, 72.0, 636.0, 101.0)]
-GROUPS["meas"] = (MEAS, ["U408", "U409", "U411", "U407", "U410", "U412", "U403", "U404", "U405", "U406",
-                         "R454", "C429", "R456", "C433", "C430", "C434", "C431", "C432", "C435", "R455", "R457",
-                         "R458", "R459", "R460", "R461", "R462", "R463", "FB401", "C436", "C437", "C427", "C428",
-                         "R405", "C404", "R410", "C407", "R415", "C411", "R420", "C414",
-                         "R421", "R422", "R423", "R424", "C415", "R425", "R426", "R427", "R428", "R429", "C417", "R430",
-                         "R431", "R432", "R433", "R434", "C418", "R435", "R436", "R437", "R438", "R439", "C420", "R440",
-                         "R441", "R442", "R443", "R444", "C421", "R445", "R446", "R447", "R448", "R449", "C423", "R450",
-                         "C416", "C419", "C422", "R451", "R452", "C424", "R453", "C426", "C425"])
-GROUPS["iface"] = ([("B", 562.5, 47.0, 573.0, 80.5), ("B", 562.5, 112.5, 576.0, 118.0)] + MEAS,
-                   ["R501", "C501", "C502"])
-GROUPS["bleed"] = ([("B", 603.0, 98.0, 636.0, 126.5), ("B", 603.0, 46.0, 636.0, 66.0)],
-                   ["R204", "R205", "R209", "R210"])
+EAST_R = [("B", 650.0, 99.5, 674.5, 126.5), ("B", 636.5, 111.5, 650.0, 126.5)]
+EAST_F = [("B", 650.0, 39.5, 674.5, 76.0), ("B", 636.5, 39.5, 650.0, 50.0), ("B", 636.5, 64.5, 650.0, 72.2)]
+EAST_M = [("B", 650.0, 76.0, 674.5, 99.5), ("B", 636.5, 76.4, 650.0, 85.0)]
+GROUPS["boost"] = ([("B", 652.1, 86.0, 662.0, 107.0), ("B", 648.7, 76.5, 654.5, 83.9)],
+                   ["U305", "L301", "D303", "C319", "C317", "R320", "R319", "C318"])
+GROUPS["amp1"] = ([("B", 648.7, 111.8, 662.8, 126.5)],
+                  ["R401", "R402", "R403", "R404", "R406", "R407", "R408", "R409", "C401", "C402", "C405", "C406", "C403"])
+GROUPS["amp2"] = ([("B", 649.55, 40.0, 656.5, 49.5), ("B", 649.55, 49.5, 654.7, 57.3), ("B", 649.55, 64.7, 654.85, 72.25), ("B", 654.85, 60.1, 662.3, 63.3)],
+                  ["R411", "R412", "R413", "R414", "R416", "R417", "R418", "R419", "C408", "C409", "C412", "C413", "C410"])
+GROUPS["hvcap"] = (EAST_R + EAST_M + EAST_F, ["C103"])
+GROUPS["drvin"] = ([("B", 655.0, 39.5, 664.0, 126.5)],
+                   ["R301", "C301", "C305", "R306", "C309", "R310", "C313", "R315"])
+MEAS = []
+BAND_A = ("B", 574.5, 61.0, 597.0, 74.0)        # between the V_SCREEN and UC2 rows
+BAND_B = ("B", 574.5, 76.5, 586.0, 88.8)        # RAW rows' west end
+BAND_C = ("B", 574.5, 91.5, 597.0, 103.0)       # between the UC1 and V_ANODE rows
+WEST = ("B", 567.0, 61.0, 573.5, 117.0)         # J1 to the film pins
+SOUTH = ("B", 567.0, 105.8, 597.0, 115.5)       # V_ANODE row to the output tabs
+GROUPS["iface"] = ([("B", 567.0, 77.0, 573.5, 88.5), WEST], ["C502", "C501", "R501"])
+GROUPS["buf"] = ([BAND_A, BAND_B, BAND_C],
+                 ["C416", "R424", "C415", "R429", "C417", "C419", "R434", "C418", "R439", "C420",
+                  "C422", "R444", "C421", "R449", "C423"])
+GROUPS["mux"] = ([BAND_C, BAND_A, WEST, BAND_B],
+                 ["C427", "R405", "C404", "R410", "C407", "R425", "R430", "R445",
+                  "C432", "R415", "C411", "R420", "C414", "R435", "R440", "R450"])
+GROUPS["adc"] = ([WEST, SOUTH, BAND_C],
+                 ["C428", "C430", "C431", "C434", "C435", "R454", "C429", "R456", "C433", "R455", "R457", "R458",
+                  "R459", "R460", "R461", "R462", "R463"])
+GROUPS["ref"] = ([SOUTH, WEST], ["U412", "C437", "FB401", "C436", "U406", "C425", "R451", "R452", "C424", "R453", "C426"])
+# supply-only parts packed next to a given pad: ref -> (part, pad)
+TARGET = {"C416": ("U403", "8"), "C419": ("U404", "8"), "C422": ("U405", "8"), "C425": ("U406", "8"),
+          "C427": ("U407", "16"), "C432": ("U410", "16"), "C428": ("U408", "8"), "C430": ("U409", "6"),
+          "C431": ("U409", "4"), "C434": ("U411", "6"), "C435": ("U411", "4"), "C403": ("U401", "8"),
+          "C410": ("U402", "8"), "C502": ("J1", "39"), "C501": ("J1", "35"), "C437": ("U412", "2"),
+          "C436": ("U412", "1"), "C301": ("U301", "2"), "C305": ("U302", "2"), "C309": ("U303", "2"),
+          "C313": ("U304", "2"),
+          "D303": ("U305", "1"), "C319": ("D303", "1"), "C317": ("U305", "5"), "R320": ("U305", "3"),
+          "R319": ("U305", "3"), "C318": ("U305", "3"),
+          # mux input RC at the mux pins
+          "R405": ("U407", "13"), "C404": ("U407", "13"), "R410": ("U407", "14"), "C407": ("U407", "14"),
+          "R425": ("U407", "15"), "R430": ("U407", "12"), "R445": ("U407", "1"),
+          "R420": ("U410", "13"), "C414": ("U410", "13"), "R415": ("U410", "14"), "C411": ("U410", "14"),
+          "R435": ("U410", "15"), "R440": ("U410", "12"), "R450": ("U410", "1")}
 GROUPS["lamp"] = ([("F", 640.0, 39.5, 646.0, 57.0), ("F", 621.5, 70.5, 636.0, 89.0)], ["R105", "D101"])
 
 # ---------------------------------------------------------------- net classes and rules
@@ -363,6 +471,25 @@ def courtyard_box(f, side):
     return x0, y0, x1, y1
 
 
+def place_kelvin(f, shf, pnum, d, along):
+    """Net tie on a shunt pad: the tie's pad carrying the shunt pad's net lands 0.3 mm inside the pad's edge on side
+    d (+x / -x / +y / -y), at `along` on that edge; the other pad points away from the shunt."""
+    side = "B" if shf.IsFlipped() else "F"
+    pr = [p for p in shf.Pads() if p.GetNumber() == pnum][0]
+    mine = [p.GetNumber() for p in f.Pads() if p.GetNetname() == pr.GetNetname()][0]
+    x0, y0, x1, y1 = pad_rect(pr)
+    tx, ty, ux, uy = {"+x": (x1 - 0.3, along, 1, 0), "-x": (x0 + 0.3, along, -1, 0),
+                      "+y": (along, y1 - 0.3, 0, 1), "-y": (along, y0 + 0.3, 0, -1)}[d]
+    for rot in (0, 90, 180, 270):
+        place_at(f, side, tx, ty, rot)
+        a = pad_centre(f, mine)
+        o = pad_centre(f, "2" if mine == "1" else "1")
+        if (o[0] - a[0]) * ux + (o[1] - a[1]) * uy > 0.5:
+            place_at(f, side, tx + (tx - a[0]), ty + (ty - a[1]), rot)
+            return
+    raise SystemExit(f"{f.GetReference()}: no rotation")
+
+
 # ---------------------------------------------------------------- packing of small SMD groups
 def short_net(n):
     return n.rsplit("/", 1)[-1]
@@ -539,7 +666,9 @@ def pack_near(board, fps, name, zones, refs, gap=1.1):
         f = fps[ref]
         nets = {p.GetNetname() for p in f.Pads() if short_net(p.GetNetname()) not in POWER_LIKE and p.GetNetname()}
         pts = [q for n in nets for q in placed_pads.get(n, [])]
-        if pts:
+        if ref in TARGET:
+            tx, ty = pad_centre(fps[TARGET[ref][0]], TARGET[ref][1])
+        elif pts:
             tx, ty = sum(q[0] for q in pts) / len(pts), sum(q[1] for q in pts) / len(pts)
         elif anchor is not None:
             tx, ty = anchor
@@ -728,6 +857,7 @@ def silk_refs(board):
             f.Reference().SetVisible(False)
 
 
+GAPS = {"amp1": 0.2, "amp2": 0.2, "drvin": 0.3, "boost": 0.3, "meas": 0.3}    # extra courtyard gap per group (default 0.6)
 DONE = set()
 PACKED = set()
 for _g in GROUPS.values():
@@ -794,11 +924,13 @@ def main():
         place_pads(fps[ref], side, tg)
     for ref, (side, x, y, rot) in AT.items():
         place_at(fps[ref], side, x, y, rot)
+    for ref, (sh, pnum, d, along) in KELVIN.items():
+        place_kelvin(fps[ref], fps[sh], pnum, d, along)
     for ref in PACKED:                          # park the packed parts off the board first
         place_at(fps[ref], "B", 700, 100, 0)
     missing = []
     for name, (zones, refs) in GROUPS.items():
-        missing += pack_near(board, fps, name, zones, refs, gap=0.6)
+        missing += pack_near(board, fps, name, zones, refs, gap=GAPS.get(name, 0.6))
     for i, ref in enumerate(missing):           # spread what did not fit east of the board, for a later pass
         place_at(fps[ref], "B", 690 + 10 * (i % 4), 50 + 10 * (i // 4), 0)
     keepouts(board, fps)

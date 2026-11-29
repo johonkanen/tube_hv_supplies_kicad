@@ -217,4 +217,50 @@ project rules, summary); `rev4/tools/render.sh BOARD OUTDIR [DPI] [window]` (PNG
   toroid's two slots.
 - Status: every part placed except U304 and R448, which the packer could not fit; **DRC 0 errors**
   (486 unconnected, no routing). The plate-face SMD (gate drive, shunts and amplifiers, measurement, dividers,
-  interface) is packed provisionally by connectivity and needs hand placement: next step.
+  interface) is packed provisionally by connectivity and needs hand placement: done in 10.1.
+
+### 10.1 Layout step 1: hand placement of the plate face (2026-11-28)
+
+`tools/p2k/bin/kipy rev4/tools/make_pcb.py` → **227 parts all on the board, DRC 0 errors** (`rev4/tools/drc.sh`; 454
+unconnected, no routing; warnings only silk and library-footprint notes). Positions are in `PADS` / `AT` / `KELVIN`;
+the packer is left for small passives in tight per-IC zones (`GROUPS`, `TARGET` = pack next to a given pad, `GAPS`).
+
+Fixed parts moved, with the reason:
+
+| Part | Stage 0 | Now | Why |
+|---|---|---|---|
+| H104 | (668, 42.5) | (642, 43.5), west of J101 B_N | freed the plate face at Q204's gate for U304; between the tabs the screw head would hit the receptacles and J101's courtyard |
+| C102 | pads x 660.25 / 667.75, y 66 | x 658.55 / 666.05, y 67 | its PGND pad sat behind Q203's gate; now against L203 / L101 |
+| C104 | pads x 660.25 / 667.75 | x 658.3 / 665.8 | room for the bootstrap parts between the high sides |
+| C105 | pads y 95.5 / 118 | y 99.5 / 122 | its UIN pad blocked U301's inputs; it cannot go west (L201's cable-tie slot); the UIN pad now meets Q201's collector, the PGND pad R201 / R202 |
+| L101 | pads along x (656 / 661, 53.8) | pads along y (658.5, 51.3 / 56.3), same body spot | opens an LV column (x 649.5-654.7) for U402's network |
+| L204 | (642.5, 57.5) | (640.5, 57.5) | 2.5 mm from its floating core to U402 |
+| R103 / R104 | UIN / PGND at the north ends | UIN / PGND at the south ends, BLD1 joins the north ends | R103's UIN pad was unreachable (J102 GND, R104 PGND, board edge) |
+
+Blocks (all plate face B unless noted):
+
+- **Gate drive.** Each Si8271 at rot 0 (inputs west, outputs east toward the gate). QH1: U301 north of Q201's gate, boot caps
+  C302 / C303 east of it, D301 north-east (anode BS1 in the LV strip by C104's PGND pad), gate resistors and the
+  10k / 1 nF G-E south of it. QL1: U302 at Q202's gate, R307 / R308 east, R309 / C308 between gate and emitter west of the
+  collector, R201 / R202 at y 121 with the PGND pads together. QH2: U303 south of Q203 (C102's PGND pad is west of the gate),
+  gate resistors north-east, boot caps east, R314 / C312 south of them, D302 west of them. QL2: U304 north of Q204's gate
+  (where H104 was), R318 / C316 west of the collector, R206 at the emitter, R207 west of it. Bootstrap resistors R302 / R311
+  sit between the two high sides. Compromises: the boot caps span pins 8 / 5 with the gate outputs between them (one output
+  via a via in routing); QH2's G-E parts are about 8 mm from its gate.
+- **Current amplifiers.** U401 (rot 270) west of R201 / R202, its network packed around it; U402 (rot 90) in the new LV
+  column west of L101, network north (between the J101 tabs) and south. Kelvin ties NT401-NT408 on the shunt pads' inner
+  ends (`KELVIN`); NT501 (GND-PGND) on R202's PGND pad.
+- **VDRV boost** packed in the column between L202 and C104 / C105 (x 652-662, y 86-107) with the diode, output cap and
+  inductor at U305's pins; the feedback parts are a little spread (tidy in routing).
+- **HV dividers.** Each output chain is a row running west from its film's HV pin, HV end east: V_SCREEN y 59.5, UC2 y 75.5,
+  **UC1 y 90** (2.5 mm south of C203's pin, joined by a short trace), V_ANODE y 104.5; the DVx3 ends at x 585.6. The two
+  RAW chains (B_P y 80, UIN y 85.5, HV ends at x 596.5) share the band between UC2 and UC1 with U405 at their low ends.
+  **Routing obligation:** a B_P and a UIN trace from the east enter that band between C208's and C203's HV pins (y about
+  80 and 83.5); the same UIN trunk feeds R105 (lamp, F, at its path) and R103.
+- **Measurement block.** U404 + U410 (mux 2) between the V_SCREEN and UC2 rows, U403 + U407 (mux 1) between UC1 and
+  V_ANODE, U408 (ADC driver) and the ADCs U411 / U409 next to J1's SPI pins, U412 / U406 (REF, MID) south of the V_ANODE row.
+  Decoupling caps sit at their IC's supply pins and the mux-input RCs at the mux pins (`TARGET`).
+- **Other.** C201 / C206 (UIN 1 nF) alongside C104's pads; bleeders in pairs in the middle column (R209 / R210 at y 67.5 by
+  C210, R204 / R205 at y 101 by C205); C501 / C502 / R501 at J1's supply pins.
+- **Not checked by DRC:** the SRR1260 cores (L202 / L204) float near the output voltage; the packer zones keep LV parts
+  2.5 mm from their bodies, the rule file does not.
