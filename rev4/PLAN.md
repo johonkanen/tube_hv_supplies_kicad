@@ -350,5 +350,85 @@ Blocks (all plate face B unless noted):
   pads still 2.5 mm) gives 1876 mm2 (-21 %), but treats solder mask as a permanent coating: a change of the
   clearance basis (B2, uncoated), not made. Rules and board unchanged; back to the user for (b) / (c) or the
   tented basis.
+- **Option (b) taken (user, 2026-11-29): drawn Kelvin pairs through the legal via pockets** (`tools/bridge_copper.py`
+  `kelvin1` / `kelvin2`, placement in `tools/make_pcb.py`). Each pair runs on the plate face to the nearest spot where a
+  via is legal (>= 2.8 mm from HV copper on every layer, through-hole HV pads included, which have copper on In2 / In3
+  too), crosses on In3 and comes up beside its input resistors. 0.25 mm tracks, 0.35-0.45 mm apart.
+  - KS3 (R207): ties NT407 / NT408 moved to R207's north end; vias in the pocket south of C103; In3 through the strip
+    between L101.2 (UIN) and C102.1 (B_P) at y 60.8 / 61.5; up west of U402's north channel (x 646.8 / 647.6).
+  - KS2 (R206): ties at R206's south end; plate face under R207's south end and through the same strip (y 62.4 /
+    63.05), under U402's body to vias west of it; In3 south at x 649.0 / 649.7 (2.5 mm to L203.2's pad); up beside
+    R411 / R413. The drvin group keeps out of the strip.
+  - KS1 (R202): plate face west of R202 to vias in the 0.15 mm window between the SW1 band and the F PGND return
+    (y 119.1); In3 west; up beside R408 / R406.
+  - KS0 (R201): ties NT401 / NT402 moved to R201's south end; plate face west along the board's south edge (y 125.8 /
+    126.35, 0.5 mm to the edge) to R403 / R401. NT501's GND pad gets a drawn via (the pair closes its way south).
+  - Amp 1's input resistors R401 / R403 / R406 / R408 fixed (the packer moved them when the ties moved); R401 and
+    R403 swapped so the south-edge pair does not cross.
+- **Run 8** (2026-11-29, same chain, about 55 min): **DRC 0 errors, parity 0, 16 unconnected on 7 nets** (from 22 on
+  12), 269 vias (159 signal). All eight Kelvin nets closed. Open: GND (7: U409 / U411 / U410 pins, C430, R315 /
+  U304), +3V3 (4: C305, U303 / C309, U304, C410), PWM_H2, IC2 (R207.1: its run 7 way south is the KS2 lanes' now),
+  UIN to the R446 divider top, ADC_CS, MUX_A1 (the last three routed in run 7).
+- **Fixes for run 9** (`bridge_copper.py` `escapes`, `lv_stubs`): IC2 by a 0.8 mm via inside R207.1's pad at its
+  north end (the only legal spot next to R207) and In2 west through the L101.2 / C102.1 strip to x 650.5; U303's
+  PWM_H2 / +3V3 / GND from R310 / C309 to vias east of L203's tie slot (x 657.1); the ADS7056s' GND and +3V3 pins
+  (U409 / U411) to vias onto the In1 / In4 planes. Via-in-pad at R207.1 (0.4 mm drill in the 2512 shunt pad): fill
+  or tent at the fab (fab_fixes list).
+- **Run 9** (2026-11-29): 1 DRC error (router GND track on F 1.9 mm from a UIN track), parity 0, 9 unconnected on 5
+  nets. IC2's drawn In2 end lay inside AMP2_AREA, which the HV steps keep out of, so the router never picked it up;
+  UIN to R446 missed again.
+- **Fixes for run 10:** IC2's In2 run on to a via west of the KS2 vias, outside AMP2_AREA (646.0, 60.0: 2.5 mm to
+  L204.1, 0.25 mm to the In3 KS3N lane); UIN to R446 drawn (run 7's route: F west from R105 along y 79.25, B into
+  R446); U303.2 / U303.3 tied to C309 (left open by the router); the ADS7056 pin-5 GND vias 0.5 mm north (VREF leaves
+  pin 6 eastward); C313 (U304's decoupler) fixed between U304 and C103.
+- **Run 10** (2026-11-29): **DRC 0 errors, parity 0, 9 unconnected on 5 nets**, 295 vias (189 signal); IC2 and UIN
+  closed. Islands: +3V3 at U304 / C313, U402 / C410 and U303 / C309 (each pair joined locally, cut off from the main
+  +3V3 net by the via-free bands and the Kelvin lanes), U407.16; GND at C410 / R315 (R315 packed back into the
+  UIN band) and R452 / C426 / C424; PWM_L2 (R315); VREF (R451); MUX_A1.
+- **Fixes for run 11:** R315 (U304's PWM_L2 pull-down) fixed north of U304; `tools/hv_cleanup.py` + a fixup router
+  step after the leftovers (deletes router copper inside an HV clearance, never drawn copper, and reroutes it).
+- **Run 11** (2026-11-29): **DRC 0 errors, parity 0, 6 unconnected on 3 nets** (hv_cleanup removed a GND track
+  inside an HV clearance, the fixup step rerouted it). Open: +3V3 islands U303 / C309 and U402 / C410; U410's two GND
+  pads; MUX_A0; +3V3 at U407 / C427.
+- **Fixes for run 12:** U402 / C410 +3V3 by a 0.2 mm lane under U402's body (KS2 pair 0.1 mm south, KS2P now at
+  C102.1's 2.5 mm limit) to a via west of U402. An In2 stub for U303 failed DRC (C102.1's inner pad), dropped.
+- **Run 12** (2026-11-29): DRC 0 errors, parity 0, 9 unconnected on 4 nets. C410 still an island (its GND pad must
+  cross the KS2 lanes; its +3V3 joined the lane but not the main net); U303 / C309 +3V3; U304 / C313 +3V3 open again;
+  LV stragglers that change from run to run (GND at J1.4 / C425, VREF R451-U412, MUX_A1, +3V3 at U407.16).
+- **Run 13** (started 2026-11-29): U303 / C309 +3V3 by an In3 lane from its via east round the PWM_H2 via and west
+  along y 77.4 (between L203's tie-slot keep-out and the In2 SW2 run) to a via at (647.0, 77.4).
+- **Run 13** result: **DRC 0 errors, parity 0, 1 unconnected** (C410's GND pad: east of U402 it sits in the B_P
+  band and could only cross the KS2 lanes).
+- **Run 14** (2026-11-29): C410 moved to the west end of U402's +3V3 lane with its GND via (about 7 mm of 0.2 mm lane
+  from U402's pin 8; ESTIMATE: acceptable for the current-sense amplifier's supply, to review). DRC 0, parity 0, 5
+  unconnected on 3 nets: U304.2 and C313.1 each alone (J101.1 / L101.1 / C103.1, all B_P, wall the pocket off to the
+  west on every layer), LV stragglers.
+- **Run 15** (2026-11-30): C313.1 to U304.2 under U304's body, a via beside C313 and an In3 lane east of the KS3 vias
+  (x 668.5) south to U303's +3V3 lane. DRC 0, parity 0, **2 unconnected**: SW2 at U303.5 (the lane ran under U303,
+  where its SW2 via needs 2.5 mm) and +3V3 at C428 (LV area).
+- **Run 16** (2026-11-30): the lane leaves x 668.5 below the KS3 lanes and runs west of C102.2's pad (x 664.3).
+  DRC 0, parity 0, **2 unconnected (GND)**: R310.2 (U303's PWM_H2 pull-down: its GND pad lay south of the U303.2 -
+  C309.1 +3V3 link, and the three legal vias of U303's strip were all taken) and U410's GND pins 4 / 6.
+- **Run 17** (started 2026-11-30): R310 packed at J1 with the interface parts (a pull-down works from either end of
+  the PWM_H2 net on this board; the LV area has the GND planes), U303.1 drawn to the PWM_H2 via; U410's GND pins 4 / 6
+  to plane vias below the pins.
+- **Run 17** (2026-11-30): DRC 0, parity 0, **2 unconnected**: MUX_A1 (LV) and the drawn U303 / U304 +3V3 chain (its
+  link to the main +3V3 was left to the router, which made it in runs 13-16 but not here).
+- **Run 18** (started 2026-11-30): the east +3V3 made deterministic: an In3 lane from the chain's via at (647.0, 77.4)
+  west past L203.1's pad (x 640.3: In3 must not pass under the In2 SW2 run), south, east along y 91.5, to a via beside
+  C301 (U301's decoupler, main +3V3); U402's lane via joined to it on In3 (y 61.0 between the IC2 via and L203.2's
+  inner pad, then x 640.3).
+- **Run 18** (2026-11-30, about 35 min; `check_board.sh`): **DRC 0 errors, schematic parity 0, 3 unconnected on 3
+  nets**, 295 vias (178 signal), GND planes one island each. +3V3 fully connected. Open: GND at C424 (outside the
+  planes, x 594), ADC_SCK between U411.3 and U409.3, VDRV_FB at U305.3 (all three short links the router routed in
+  other runs; run 17's VDRV_FB route U305.3 -> R319.2 on B can be replayed as drawn copper).
+- **Before ordering, to review:** C410 (U402's decoupler) about 7 mm of 0.2 mm lane from pin 8; R310 / R315
+  (PWM pull-downs) at J1 / north of U304 instead of at the driver pins; via-in-pad at R207.1 (IC2) and the router's
+  vias in pads (fab_fixes); the long drawn +3V3 lane on In3 (x 640.3 / y 91.5).
+- **Still to design (the east +3V3 islands; closed by runs 13-15, kept for the record):** U303's input side has a 0.65 mm wide strip of legal vias (east of
+  L203's tie slot, west of the UIN trunk band, north of the In2 SW2 band) holding its GND, +3V3 and PWM_H2 vias in
+  pin order, so no +3V3 trunk can leave it on F (tried, dropped); U402's +3V3 pin is boxed in by its pins, the KS2
+  lanes under its body and the B_P band; U304 / C313 sit between J101's B_P tab, C103 and the UIN band. Each needs
+  a small placement change of its decoupler / input parts, or a hand route.
 - **Also noted:** the router places some vias in pads (53 in run 4's analog step log: C103, C201, C302, C310 ...):
   via-in-pad needs filling at the fab or a cleanup step (fab_fixes) before ordering.

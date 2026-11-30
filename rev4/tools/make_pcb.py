@@ -174,7 +174,20 @@ PADS = {
     "C413": ("B", {"1": (652.325, 56.45), "2": (653.875, 56.45)}),     # IA3N / I_IC2
     "R416": ("B", {"1": (649.225, 54.65), "2": (650.875, 54.65)}),     # KS3P -> IA3P
     "R418": ("B", {"1": (653.925, 54.65), "2": (652.275, 54.65)}),     # KS3N -> IA3N
-    "C410": ("B", {"1": (656.0, 60.0), "2": (656.0, 61.55)}),
+    # U402's decoupler at the west end of its +3V3 lane (bridge_copper.py escapes), where a GND via is legal: east of
+    # U402 (the B_P band) its GND pad could only cross the KS2 lanes (run 13's last open)
+    "C410": ("B", {"1": (647.8, 61.1), "2": (647.8, 59.55)}),
+    # U304's decoupler south of it, between U304 and C103 (the packer left it in the UIN trunk's via-free band; run 9)
+    "C313": ("B", {"1": (664.825, 50.4), "2": (666.375, 50.4)}),
+    # U304's PWM_L2 pull-down north of it, between J101's B_P tab (2.9 mm) and C314 (run 10 packed it back into the
+    # UIN band, boxed in)
+    "R315": ("B", {"1": (664.4, 42.65), "2": (664.4, 41.0)}),
+    # amp 1's Kelvin input resistors, fixed under the drawn Kelvin pairs (bridge_copper.py kelvin1): KS0N from the
+    # south-edge lane, KS0P west of it, KS1N / KS1P beside their In3 vias
+    "R403": ("B", {"1": (660.375, 124.5), "2": (662.025, 124.5)}),      # KS0N -> IA0N
+    "R401": ("B", {"1": (659.2, 122.825), "2": (659.2, 121.175)}),      # KS0P -> IA0P
+    "R406": ("B", {"1": (651.7, 125.325), "2": (651.7, 123.675)}),      # KS1P -> IA1P
+    "R408": ("B", {"1": (649.7, 122.325), "2": (649.7, 120.675)}),      # KS1N -> IA1N
     "C107": ("B", {"1": (671.925, 66.0), "2": (668.975, 66.0)}),
     # ---- HV dividers (B): each output chain is a row running west from its film's HV pin (HV end east), the
     # DVx3 end at x 585.6 next to its buffer; the two RAW chains share the band between UC2 and UC1, fed from the east
@@ -218,11 +231,15 @@ AT = {
     "U408": ("B", 570.0, 92.6, 90), "U411": ("B", 569.6, 98.4, 0), "U409": ("B", 569.6, 101.9, 0),
 }
 # Kelvin net ties on the shunt pads: ref -> (shunt, pad, side of the pad it leaves from, coordinate along that side)
-KELVIN = {"NT401": ("R201", "1", "-y", 671.3), "NT402": ("R201", "2", "-y", 669.65),
+# bridge 1's IS1 shunt R201: ties at the south end (the KS0 pair runs west along the board's south edge; the north
+# end is boxed in by R202's KS1 ties and the SW1 band, PLAN 10.2 run 8)
+KELVIN = {"NT401": ("R201", "1", "+y", 671.3), "NT402": ("R201", "2", "+y", 669.65),
           "NT403": ("R202", "1", "-y", 664.65), "NT404": ("R202", "2", "-y", 666.3),
           "NT501": ("R202", "2", "+y", 666.3),                          # GND - PGND, the one tie
           "NT405": ("R206", "1", "+y", 670.9), "NT406": ("R206", "2", "+y", 669.35),
-          "NT407": ("R207", "1", "+y", 665.05), "NT408": ("R207", "2", "+y", 666.7)}
+          # bridge 2's IC2 shunt R207: ties at the north end, beside the via pocket south of C103 (the KS3 pair drops
+          # to In3 there; the south end is the KS2 pair's lane, PLAN 10.2 run 8)
+          "NT407": ("R207", "1", "-y", 664.95), "NT408": ("R207", "2", "-y", 667.3)}
 for _r, (_x, _y) in HOLES.items():
     AT[_r] = ("F", _x, _y, 0)
 
@@ -241,18 +258,20 @@ GROUPS["boost"] = ([("B", 652.1, 85.0, 657.4, 108.0), ("B", 652.1, 86.0, 662.0, 
 # amp1 / amp2 keep out of the via-free bands over the F-side HV runs (2.5 mm + via radius): SW1 to L201 along
 # y 115.5 (y 112-119) and the UIN trunk at x 661 (x 657.4-664.6); run 4 left their nets boxed in there
 GROUPS["amp1"] = ([("B", 648.7, 119.0, 662.8, 126.5), ("B", 636.5, 119.0, 648.7, 126.5)],
-                  ["R401", "R402", "R403", "R404", "R406", "R407", "R408", "R409", "C401", "C402", "C405", "C406", "C403"])
+                  ["R402", "R404", "R407", "R409", "C401", "C402", "C405", "C406", "C403"])
 # amp2: U402's parts packed round it in AMP2_AREA (run 5 spread them over 30 mm, across the F-side B_P trunk's band at
 # y 52.2 where no via can go, and left their nets boxed in); the HV steps keep out of the area (hv_keepouts)
-GROUPS["drvin"] = ([("B", 655.0, 39.5, 664.0, 126.5)],
-                   ["R301", "C301", "C305", "R306", "C309", "R310", "C313", "R315"])
+# drvin keeps out of the KS2 pair's lane (y 61.6-64.0, bridge_copper.py kelvin2)
+GROUPS["drvin"] = ([("B", 655.0, 39.5, 664.0, 61.6), ("B", 655.0, 64.0, 664.0, 126.5)],
+                   ["R301", "C301", "C305", "R306", "C309"])
 MEAS = []
 BAND_A = ("B", 574.5, 61.0, 597.0, 74.0)        # between the V_SCREEN and UC2 rows
 BAND_B = ("B", 574.5, 76.5, 586.0, 88.8)        # RAW rows' west end
 BAND_C = ("B", 574.5, 91.5, 597.0, 103.0)       # between the UC1 and V_ANODE rows
 WEST = ("B", 567.0, 61.0, 573.5, 117.0)         # J1 to the film pins
 SOUTH = ("B", 567.0, 105.8, 597.0, 115.5)       # V_ANODE row to the output tabs
-GROUPS["iface"] = ([("B", 567.0, 77.0, 573.5, 88.5), WEST], ["C502", "C501", "R501"])
+# R310 (PWM_H2's pull-down) at J1: at U303 its GND pad lay south of the +3V3 link with no legal via left (run 16)
+GROUPS["iface"] = ([("B", 567.0, 77.0, 573.5, 88.5), WEST], ["C502", "C501", "R501", "R310"])
 GROUPS["buf"] = ([BAND_A, BAND_B, BAND_C],
                  ["C416", "R424", "C415", "R429", "C417", "C419", "R434", "C418", "R439", "C420",
                   "C422", "R444", "C421", "R449", "C423"])
@@ -269,7 +288,6 @@ TARGET = {"C416": ("U403", "8"), "C419": ("U404", "8"), "C422": ("U405", "8"), "
           "C431": ("U409", "4"), "C434": ("U411", "6"), "C435": ("U411", "4"), "C403": ("U401", "8"),
           "C502": ("J1", "39"), "C501": ("J1", "35"), "C437": ("U412", "2"),
           "C436": ("U412", "1"), "C301": ("U301", "2"), "C305": ("U302", "2"), "C309": ("U303", "2"),
-          "C313": ("U304", "2"),
           "D303": ("U305", "1"), "C319": ("D303", "1"), "C317": ("U305", "5"), "R320": ("U305", "3"),
           "R319": ("U305", "3"), "C318": ("U305", "3"),
           # mux input RC at the mux pins

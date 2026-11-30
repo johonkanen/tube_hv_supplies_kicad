@@ -153,9 +153,135 @@ def b_p(d):
     d.track("F", 1.5, [(655.8, 52.2), (628.5, 52.2), "C101.1"], net="L101.1")
 
 
+def kelvin1(d):
+    """Bridge 1's Kelvin pairs to U401 (PLAN 10.2 run 8). KS1 (R202, ties north): plate face west of R202 to vias
+    between the SW1 band and the F PGND return (y 119.1), In3 west, up beside R408 / R406 (In3 >= 2.5 mm from L201.1's pad). KS0 (R201, ties
+    south): plate face west along the board's south edge (y 125.8 / 126.35, 0.5 mm to the edge), under IC1's escape
+    via, into R403 and R401. NT501's GND pad gets its via here: the KS0 pair closes its way south."""
+    w = 0.25
+    d.track("B", w, ["NT403.2", (663.6, 117.7), (663.2, 118.1), (663.2, 119.1)])
+    d.via(663.2, 119.1, "NT403.2", 0.6, 0.3)
+    d.track("B", w, ["NT404.2", (666.3, 117.45), (665.8, 116.95), (662.3, 116.95), (662.3, 119.1)])
+    d.via(662.3, 119.1, "NT404.2", 0.6, 0.3)
+    d.track("In3", w, [(663.2, 119.1), (663.2, 119.8), (649.9, 119.8), (649.9, 125.3)], net="NT403.2")
+    d.track("In3", w, [(662.3, 119.1), (648.8, 119.1), (648.8, 122.3)], net="NT404.2")
+    d.via(649.9, 125.3, "NT403.2", 0.6, 0.3)
+    d.via(648.8, 122.3, "NT404.2", 0.6, 0.3)
+    d.track("B", w, [(649.9, 125.3), "R406.1"], net="NT403.2")
+    d.track("B", w, [(648.8, 122.3), "R408.1"], net="NT404.2")
+    d.track("B", w, ["NT402.2", (669.65, 125.1), (668.95, 125.8), (660.375, 125.8), "R403.1"])
+    d.track("B", w, ["NT401.2", (671.3, 125.6), (670.55, 126.35), (658.2, 126.35), (658.2, 122.825), "R401.1"])
+    d.track("B", 0.4, ["NT501.1", (667.45, 124.3)])
+    d.via(667.45, 124.3, "NT501.1", 0.6, 0.3)
+
+
+def kelvin2(d):
+    """Bridge 2's Kelvin pairs to U402 (PLAN 10.2 run 8). No via may sit within 2.8 mm of HV copper on any layer, and
+    the F-side UIN / B_P trunks leave no legal via spot between the shunts and the amplifier, so each pair runs to
+    the nearest legal via pocket and crosses on the other layer. Both pairs pass the strip between the through-hole
+    pads L101.2 (UIN) and C102.1 (B_P), which have copper on every layer: y 60.2-63.2 at x 655-662 (KS2 on B, KS3 on
+    In3). In3 is free of HV here; L203.2's pad (UC2) sets x >= 648.85 there. 0.25 mm tracks, 0.35-0.45 mm apart."""
+    w = 0.25
+    # KS3 (R207, IC2): ties at R207's north end, vias in the pocket south of C103 (>= 2.8 mm from C103.1); In3 south
+    # into the strip (y 60.8 / 61.5), west, up west of the north channel (x 646.8-647.6, clear of the B_P band
+    # y <= 55.75), plate face to R416 / R418
+    d.track("B", w, ["NT407.2", (665.8, 56.75)])
+    d.via(665.8, 56.75, "NT407.2", 0.6, 0.3)
+    d.track("B", w, ["NT408.2", (666.6, 56.75)])
+    d.via(666.6, 56.75, "NT408.2", 0.6, 0.3)
+    d.track("In3", w, [(665.8, 56.75), (665.8, 60.8), (651.5, 60.8), (651.5, 56.75), (647.6, 56.75)], net="NT407.2")
+    d.track("In3", w, [(666.6, 56.75), (666.6, 61.5), (646.8, 61.5), (646.8, 57.45)], net="NT408.2")
+    d.via(647.6, 56.75, "NT407.2", 0.6, 0.3)
+    d.via(646.8, 57.45, "NT408.2", 0.6, 0.3)
+    d.track("B", w, [(647.6, 56.75), (647.6, 54.65), "R416.1"], net="NT407.2")
+    d.track("B", w, [(646.8, 57.45), (646.8, 53.6), (653.925, 53.6), "R418.1"], net="NT408.2")
+    # KS2 (R206, IS2): ties at R206's south end; under R207's south end (y 63.0 / 63.65, 0.25 mm to its PGND pad),
+    # north into the strip (y 62.5 / 63.15; KS2P 2.5 mm from C102.1, U402's +3V3 lane above KS2N), under U402's body to vias west of it; In3 east to x 649.0 / 649.7, south,
+    # up beside R411 / R413
+    d.track("B", w, ["NT406.2", (668.0, 60.95), (668.0, 63.0), (663.8, 63.0), (663.3, 62.5), (648.6, 62.5)])
+    d.via(648.6, 62.5, "NT406.2", 0.6, 0.3)
+    d.track("B", w, ["NT405.2", (670.9, 61.4), (670.65, 61.65), (668.6, 61.65), (668.6, 63.65), (663.6, 63.65),
+                     (663.1, 63.15), (647.8, 63.15)])
+    d.via(647.8, 63.15, "NT405.2", 0.6, 0.3)       # 2.5 mm to L203.2
+    d.track("In3", w, [(648.6, 62.5), (649.7, 62.5), (649.7, 69.6), (650.5, 70.4), (654.0, 70.4), (654.9, 71.3)],
+            net="NT406.2")
+    d.track("In3", w, [(647.8, 63.15), (649.0, 63.15), (649.0, 70.6), (648.3, 71.3), (647.7, 71.3)], net="NT405.2")
+    d.via(654.9, 71.3, "NT406.2", 0.6, 0.3)
+    d.via(647.7, 71.3, "NT405.2", 0.6, 0.3)
+    d.track("B", w, [(654.9, 71.3), "R413.1"], net="NT406.2")
+    d.track("B", w, [(647.7, 71.3), "R411.1"], net="NT405.2")
+
+
+def escapes(d):
+    """Nets the Kelvin lanes and the via-free bands box in (PLAN 10.2 run 9).
+    IC2 (1 mm, R207's shunt node): its run 7 way south from R207.1 is the KS2 lanes' now; the only legal via spot next
+    to R207 is inside R207.1's pad at its north end (>= 2.8 mm from the UIN trunk's copper), then In2 west through the
+    strip between L101.2 and C102.1 (2.5 mm to both) to x 650.5, where vias are legal again; the router goes on.
+    U303's inputs: the UIN trunk (x 661) bans vias at its pins and passives; plate-face stubs to vias east of L203's
+    tie slot (x 657.1, y <= 76.1 for the In2 SW2 run)."""
+    d.via(664.76, 58.5, "R207.1", 0.8, 0.4)
+    # to a via west of the KS2 vias, outside AMP2_AREA (the HV steps keep out of it, run 9 left IC2 open there)
+    d.track("In2", 1.0, [(664.76, 58.5), (664.76, 61.3), (647.3, 61.3), (646.0, 60.0)], net="R207.1")
+    d.via(646.0, 60.0, "R207.1", 0.8, 0.4)      # 2.5 mm to L204.1 (UC2), 0.25 mm to the In3 KS3N lane
+    for pad, y in (("C309.2", 73.2), ("C309.1", 74.75)):
+        d.track("B", 0.3, [pad, (657.1, y)])
+        d.via(657.1, y, pad, 0.6, 0.3)
+    d.track("B", 0.3, ["U303.1", (662.0, 75.9), (657.1, 75.95)])      # PWM_H2 (its pull-down R310 is at J1)
+    d.track("B", 0.3, ["U303.2", "C309.1"])            # left open by the router in run 9
+    # +3V3 islands of runs 10-12 (cut off by the via-free bands and the Kelvin lanes): U402 by a 0.2 mm lane under its
+    # body (0.25 mm to its north pins and to the KS2N via) to C410 and a via west of U402, where the main +3V3
+    # passes. U303 / C309 (walled in by the KS2 lanes on B, KS3 on In3, IC2 on In2 and the UIN trunk on F): In3 from
+    # its via east round the PWM_H2 via, west along y 77.4 (between L203's tie-slot keep-out and the In2 SW2 run,
+    # 1.65 mm beside it) to a via at (647.0, 77.4), where the main +3V3 passes
+    d.track("B", 0.2, ["U402.8", (654.0, 61.85), (647.0, 61.85), (646.5, 62.2)])
+    d.via(646.5, 62.2, "U402.8", 0.6, 0.3)
+    d.track("B", 0.3, ["C410.1", (647.8, 61.85)])
+    d.track("B", 0.3, ["C410.2", (647.8, 58.4)])
+    d.via(647.8, 58.4, "C410.2", 0.6, 0.3)
+    d.track("In3", 0.3, [(657.1, 74.75), (657.8, 75.45), (657.8, 76.7), (657.1, 77.4), (647.0, 77.4)], net="C309.1")
+    d.via(647.0, 77.4, "C309.1", 0.6, 0.3)
+    # U304 / C313 (run 14: neither on the main +3V3; J101.1 / L101.1 / C103.1 (B_P) wall the pocket off to the west on
+    # every layer): C313.1 to U304.2 under U304's body; a via beside C313, In3 east of the KS3 vias and the bar's PGND
+    # via (x 668.5), below the KS3 lanes west of C102.2's pad (x 664.3), south to U303's +3V3 lane above
+    d.track("B", 0.3, ["C313.1", (664.825, 49.45), (666.2, 49.45), (666.2, 47.6), (665.7, 47.14), "U304.2"])
+    d.track("B", 0.3, ["C313.1", (665.6, 51.6)])
+    d.via(665.6, 51.6, "C313.1", 0.6, 0.3)
+    d.track("In3", 0.3, [(665.6, 51.6), (668.5, 51.6), (668.5, 64.0), (664.3, 64.0), (664.3, 72.0), (660.3, 76.0),
+                         (657.8, 76.0)], net="C313.1")      # west of C102.2 below y 64: U303.5's SW2 via keeps 2.5 mm
+    # ... and the chain to the main +3V3 at C301 (U301's decoupler) on In3, deterministic (run 17's router left it an
+    # island): west from the via at (647.0, 77.4) past L203.1's pad (x 640.3; In3 must not pass under the In2 SW2 run),
+    # south, east along y 91.5 (2.65 mm to C201.1), south at x 656 above L201's tie slot, to a via beside C301
+    d.track("In3", 0.3, [(647.0, 77.4), (640.3, 77.4), (640.3, 91.5), (656.0, 91.5), (656.0, 103.0), (658.0, 105.1),
+                         (660.1, 105.1)], net="C313.1")
+    d.via(660.1, 105.1, "C313.1", 0.6, 0.3)
+    # U402's +3V3 lane via onto the same In3 chain: between the IC2 via and L203.2's inner pad (y 61.0), west to x 640.3
+    d.track("In3", 0.3, [(646.5, 62.2), (646.1, 61.6), (645.7, 61.0), (640.3, 61.0), (640.3, 77.4)], net="U402.8")
+    d.track("B", 0.3, [(660.1, 105.1), "C301.1"], net="C313.1")
+    d.track("B", 0.3, ["U303.3", "C309.2"])
+    # UIN to the UIN divider's top resistor R446: run 7's route (west from the lamp resistor R105 on F, B into R446);
+    # the router missed it in runs 8 and 9
+    d.track("F", 0.8, ["R105.1", (627.8, 79.25), (605.25, 79.25), (602.55, 81.95), (602.55, 82.75)])
+    d.via(602.55, 82.75, "R105.1", 0.8, 0.4)
+    d.track("B", 0.8, [(602.55, 82.75), (599.25, 82.75), "R446.1"], net="R105.1")
+    d.via(657.1, 75.95, "U303.1", 0.6, 0.3)
+
+
 def lv_stubs(d):
     """Low-voltage links the router failed in runs 3-5 although the pads are neighbours."""
     d.track("B", 0.3, ["U305.4", "U305.5"])        # +12V: VIN / EN of the boost
+    # U410 (TSSOP-16): GND pins 4 / 6 to vias onto the In1 / In4 planes, below the pins (left open in runs 10-16)
+    for pad, x in (("U410.4", 577.32), ("U410.6", 576.03)):
+        d.track("B", 0.2, [pad, (x, 71.75)])
+        d.via(x, 71.75, pad, 0.6, 0.3)
+    # ADS7056 U411 / U409 (X2QFN, 0.4-0.5 mm pins): GND and +3V3 pins to vias (GND planes In1 / In4 under the LV
+    # area); the signal routes boxed them in in runs 3-7. U411.8 GND and U409.4 +3V3 share the gap between the two
+    w = 0.2
+    # (pin 5's via 0.5 mm north of the pin: VREF leaves pin 6 eastward)
+    for ref, gnd8, gnd5, v4 in (("U411", (569.0, 100.15), (571.3, 97.4), (569.6, 96.6)),
+                                ("U409", (569.6, 103.45), (571.3, 100.9), (570.2, 100.15))):
+        for pad, xy in (("8", gnd8), ("5", gnd5), ("4", v4)):
+            d.track("B", w, [f"{ref}.{pad}", xy])
+            d.via(*xy, f"{ref}.{pad}", 0.6, 0.3)
 
 
 def main():
@@ -167,6 +293,9 @@ def main():
     bridge2(d)
     b_p(d)
     gates(d)
+    kelvin1(d)
+    kelvin2(d)
+    escapes(d)
     lv_stubs(d)
     pcbnew.SaveBoard(dst, b)
     print(f"{dst}: bridge copper drawn")

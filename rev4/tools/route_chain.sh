@@ -3,7 +3,7 @@
 #   rev4/tools/route_chain.sh [LAST_STEP_NAME]          FROM=stepname reuses the boards before that step
 # Steps (PLAN 10.2): placement (tools/make_pcb.py) -> drawn power stage (tools/bridge_copper.py) -> KiCadRoutingTools steps by net group (routing.json, written by
 # tools/route_groups.py), each locked when done -> GND planes on In1 / In4 (make_pcb.py --zones, filled) ->
-# supplies -> leftovers -> refill -> unlock. Work files: rev4/build/route/NN_step.kicad_pcb (+ .log / .json).
+# supplies -> leftovers -> HV clearance cleanup + fixup -> refill -> unlock. Work files: rev4/build/route/NN_step.kicad_pcb (+ .log / .json).
 # Needs ~/dev/KiCadRoutingTools (.venv) and the kicad-agentic-routing skill's scripts.
 set -euo pipefail
 R="$(cd "$(dirname "$0")/.." && pwd)"
@@ -73,6 +73,11 @@ step supply pour --escalation board --max-iterations 3000000 \
     --power-nets '*GND' '*+3V3' '*+12V' --power-nets-widths 0.3 0.3 0.3
 step leftover hvpow,hvsmall,ground,star,gate,boost,kelvin,analog,spi,lv,pour --track-width 0.25 \
     --escalation board --max-iterations 5000000
+# the router sometimes lays a supply track inside an HV clearance (runs 7 and 9): delete that copper (never drawn
+# copper) and reroute what it opens
+script hvfix kpy "$R/tools/hv_cleanup.py" "$W/01_bridge.kicad_pcb"
+step fixup hvpow,hvsmall,ground,star,gate,boost,kelvin,analog,spi,lv,pour --track-width 0.25 \
+    --escalation board --max-iterations 3000000 --power-nets '*GND' '*+3V3' --power-nets-widths 0.3 0.3
 N=$((N + 1)); F="$W/$(printf %02d "$N")_refill.kicad_pcb"
 kpy "$SK/fill_zones.py" "$CUR" "$F" | tail -1; CUR="$F"; proj "$CUR"
 kpy "$SK/lock_tracks.py" "$CUR" unlock | tail -1
