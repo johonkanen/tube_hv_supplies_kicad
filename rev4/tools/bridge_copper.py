@@ -246,8 +246,11 @@ def escapes(d):
     d.track("B", 0.3, ["C313.1", (664.825, 49.45), (666.2, 49.45), (666.2, 47.6), (665.7, 47.14), "U304.2"])
     d.track("B", 0.3, ["C313.1", (665.6, 51.6)])
     d.via(665.6, 51.6, "C313.1", 0.6, 0.3)
-    d.track("In3", 0.3, [(665.6, 51.6), (668.5, 51.6), (668.5, 64.0), (664.3, 64.0), (664.3, 72.0), (660.3, 76.0),
-                         (657.8, 76.0)], net="C313.1")      # west of C102.2 below y 64: U303.5's SW2 via keeps 2.5 mm
+    d.track("In3", 0.3, [(665.6, 51.6), (665.6, 52.5), (668.5, 52.5), (668.5, 64.0), (664.3, 64.0), (664.3, 72.0),
+                         (660.3, 76.0), (657.8, 76.0)], net="C313.1")      # west of C102.2 below y 64: U303.5's SW2 via keeps 2.5 mm
+    # U304 / C313's GND: C313.2 to U304.3 under U304's body; on to the main GND by tools/replay/gnd_u304.json (run 18's
+    # router route; a drawn In3 lane beside the +3V3 one blocked U303.5's SW2 via in run 20)
+    d.track("B", 0.3, ["C313.2", (667.0, 49.6), (667.0, 46.3), (666.6, 45.86), "U304.3"])
     # ... and the chain to the main +3V3 at C301 (U301's decoupler) on In3, deterministic (run 17's router left it an
     # island): west from the via at (647.0, 77.4) past L203.1's pad (x 640.3; In3 must not pass under the In2 SW2 run),
     # south, east along y 91.5 (2.65 mm to C201.1), south at x 656 above L201's tie slot, to a via beside C301
@@ -266,13 +269,74 @@ def escapes(d):
     d.via(657.1, 75.95, "U303.1", 0.6, 0.3)
 
 
+def replays(d):
+    """Router routes kept as drawn copper (tools/replay/*.json: net, segments [layer, x0, y0, x1, y1, width], vias
+    [x, y]), for nets the router finds only in some runs (PLAN 10.2)."""
+    import glob
+    import json
+    import os
+    for path in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "replay", "*.json"))):
+        r = json.load(open(path))
+        net = r["net"]
+        for layer, x0, y0, x1, y1, w in r["segments"]:
+            d.track(layer, w, [(x0, y0), (x1, y1)], net=net)
+        for x, y in r["vias"]:
+            d.via(x, y, net, 0.6, 0.3)
+
+
 def lv_stubs(d):
     """Low-voltage links the router failed in runs 3-5 although the pads are neighbours."""
     d.track("B", 0.3, ["U305.4", "U305.5"])        # +12V: VIN / EN of the boost
-    # U410 (TSSOP-16): GND pins 4 / 6 to vias onto the In1 / In4 planes, below the pins (left open in runs 10-16)
-    for pad, x in (("U410.4", 577.32), ("U410.6", 576.03)):
+    # last three opens of run 18 (short links the router made in other runs): C424 / C426 / R452's GND island to
+    # C425's GND pad (on the main GND); the two ADCs' ADC_SCK pins by vias west of pin 3 joined on In3; VDRV_FB from
+    # U305.3 to the divider R319 (run 17's route)
+    d.track("B", 0.3, ["C424.2", "C425.2"])
+    d.track("B", 0.3, ["C425.1", "U406.8"])                                   # +3V3 to U406 (run 28)
+    d.track("B", 0.3, ["U301.3", (664.45, 92.3)])     # U301's GND: the only legal via spot (UIN band west, run 28)
+    d.via(664.45, 92.3, "U301.3", 0.6, 0.3)
+    d.track("B", 0.3, ["C426.2", "R452.2", (593.1, 111.98), (593.1, 108.6), "C424.2"])    # run 26: west of C424.1
+    # U411's three west pins all get a via (run 19: SDOL2's router via took the only spot for CS): SCK north-west,
+    # SDOL2 west, CS south; the SCK link on In3 at x 567.2, between J1's pads and the SDOL2 via
+    d.track("B", 0.2, ["U411.3", (568.0, 96.95)])
+    d.via(568.0, 96.95, "U411.3", 0.6, 0.3)
+    d.track("B", 0.2, ["U411.2", (567.8, 98.2)])
+    d.via(567.8, 98.2, "U411.2", 0.6, 0.3)
+    d.track("B", 0.2, ["U411.1", (568.35, 99.65)])
+    d.via(568.35, 99.65, "U411.1", 0.6, 0.3)
+    d.track("B", 0.2, ["U409.3", (567.8, 101.4), (567.8, 101.1)])
+    d.via(567.8, 101.1, "U409.3", 0.6, 0.3)
+    d.track("In3", 0.2, [(568.0, 96.95), (567.2, 97.75), (567.2, 100.5), (567.8, 101.1)], net="U409.3")
+    # MUX_A1 from J1.13 (boxed in by its neighbours' routes in run 22; routing the SPI group first opened six analog
+    # nets in run 23): In2 north at x 567.2 between J1's pads and the U411 vias (0.2 mm each), east to U407.10
+    d.track("In2", 0.2, ["J1.13", (567.2, 102.2), (567.2, 94.5), (575.35, 92.9)])
+    d.via(575.35, 92.9, "J1.13", 0.6, 0.3)
+    d.track("B", 0.25, [(575.35, 92.9), "U407.10"], net="J1.13")
+    # mux address lines U407 <-> U410 (pins 9 / 10 / 11 at the same x, 30 mm apart; the router lost one or two of
+    # them in runs 20-25): straight In3 lanes, vias north of each pin row (staggered, the pins are 0.65 mm apart)
+    for (p7, p10, x, y7, y10) in (("U407.9", "U410.9", 574.73, 92.3, 63.1),
+                                  ("U407.10", "U410.10", 575.38, 92.9, 62.2),
+                                  ("U407.11", "U410.11", 576.02, 92.3, 63.1)):
+        if p7 != "U407.10":         # U407.10 has its via from the J1.13 link above
+            d.track("B", 0.2, [p7, (x, y7)])
+            d.via(x, y7, p7, 0.6, 0.3)
+        d.track("B", 0.2, [p10, (x, y10)])
+        d.via(x, y10, p10, 0.6, 0.3)
+        xm = x + 0.1 if p10 == "U410.9" else x      # MUX_A2 0.1 mm east in the middle: C208's pad (IC2)
+        d.track("In3", 0.2, [(575.35 if p7 == "U407.10" else x, y7), (xm, y7 - 0.6), (xm, y10 + 0.7), (x, y10)],
+                net=p10)
+    d.track("B", 0.25, ["R310.2", (572.5, 70.2)])      # R310's GND to a plane via (run 25)
+    d.via(572.5, 70.2, "R310.2", 0.6, 0.3)
+    d.track("B", 0.3, ["U305.3", (653.6, 95.25), (653.6, 94.1), (654.3, 93.4), (654.3, 88.75), (654.6, 88.45),
+                       (654.6, 87.2), "R319.2"])
+    # U410 (TSSOP-16): GND pins 2 / 4 / 6 / 8 to vias onto the In1 / In4 planes, below the pins (left open in runs 10-16)
+    d.track("B", 0.2, ["U410.16", (579.28, 63.55), (578.95, 63.2), "C432.1"])    # +3V3 to its decoupler (run 24)
+    for pad, x in (("U410.2", 578.62), ("U410.4", 577.32)):
         d.track("B", 0.2, [pad, (x, 71.75)])
         d.via(x, 71.75, pad, 0.6, 0.3)
+    # pins 6 / 8 below the row (pin 7 is N/C) to one via west of the mux address lanes (In3, x 574.73-576.02)
+    d.track("B", 0.2, ["U410.6", (576.03, 71.5), (574.72, 71.5), "U410.8"])
+    d.track("B", 0.2, [(574.72, 71.5), (573.9, 71.6)], net="U410.8")
+    d.via(573.9, 71.6, "U410.8", 0.6, 0.3)
     # ADS7056 U411 / U409 (X2QFN, 0.4-0.5 mm pins): GND and +3V3 pins to vias (GND planes In1 / In4 under the LV
     # area); the signal routes boxed them in in runs 3-7. U411.8 GND and U409.4 +3V3 share the gap between the two
     w = 0.2
@@ -296,6 +360,7 @@ def main():
     kelvin1(d)
     kelvin2(d)
     escapes(d)
+    replays(d)
     lv_stubs(d)
     pcbnew.SaveBoard(dst, b)
     print(f"{dst}: bridge copper drawn")

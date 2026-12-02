@@ -50,6 +50,8 @@ script() {  # script NAME COMMAND...: a scripted (non-router) step IN -> OUT
 # Layer costs follow --layers F.Cu In2.Cu In3.Cu B.Cu. HV: F (the through-hole side) first, inner layers next, the
 # crowded plate face last; kept out of the LV area and the standoff circles (User.2).
 script bridge "$KIPY" "$R/tools/bridge_copper.py"      # drawn power stage, locked
+# plane vias for every GND pad of the LV area before routing (no room left for them after it, runs 19-27)
+script planevias kpy "$R/tools/plane_vias.py" --all
 HV=(--keepout --keepout-layer User.2 --board-edge-clearance 2.6 --layer-costs 1 3 3 6)
 step hvpow hvpow "${HV[@]}" --max-iterations 5000000 \
     --power-nets 'UC1' 'UC2' 'V_ANODE' 'V_SCREEN' 'IC1' 'IC2' '*' --power-nets-widths 1.0 1.0 1.0 1.0 1.0 1.0 0.8
@@ -73,7 +75,10 @@ step supply pour --escalation board --max-iterations 3000000 \
     --power-nets '*GND' '*+3V3' '*+12V' --power-nets-widths 0.3 0.3 0.3
 step leftover hvpow,hvsmall,ground,star,gate,boost,kelvin,analog,spi,lv,pour --track-width 0.25 \
     --escalation board --max-iterations 5000000
-# the router sometimes lays a supply track inside an HV clearance (runs 7 and 9): delete that copper (never drawn
+# a second, longer pass on whatever is still open (LV stragglers that change from run to run)
+step fixup2 hvpow,hvsmall,ground,star,gate,boost,kelvin,analog,spi,lv,pour --track-width 0.2 \
+    --escalation board --max-iterations 10000000 --power-nets '*GND' '*+3V3' --power-nets-widths 0.25 0.25
+# the router sometimes lays a supply track inside an HV clearance (runs 7, 9, 28): delete that copper (never drawn
 # copper) and reroute what it opens
 script hvfix kpy "$R/tools/hv_cleanup.py" "$W/01_bridge.kicad_pcb"
 step fixup hvpow,hvsmall,ground,star,gate,boost,kelvin,analog,spi,lv,pour --track-width 0.25 \

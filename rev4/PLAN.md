@@ -422,6 +422,17 @@ Blocks (all plate face B unless noted):
   nets**, 295 vias (178 signal), GND planes one island each. +3V3 fully connected. Open: GND at C424 (outside the
   planes, x 594), ADC_SCK between U411.3 and U409.3, VDRV_FB at U305.3 (all three short links the router routed in
   other runs; run 17's VDRV_FB route U305.3 -> R319.2 on B can be replayed as drawn copper).
+- **Runs 19-29** (2026-11-30 to 2026-12-01): DRC 0 errors and parity 0 in every run, 1-5 unconnected, a different
+  few each time. Added: the last three of run 18 drawn (C424 GND, ADC_SCK, VDRV_FB); J1 moved to the control board's
+  J11 (pin 1 chassis (566.37, 110.17), +1.31 mm in y, coordinating session) with the 2 x 20 shroud (5.0 x 31.75 mm) as
+  J1's courtyard / fab outline (`make_pcb.py j1_shroud`); U411's three west pins with their own vias; MUX_A1 from J1.13
+  and the mux address lines U407 <-> U410 as straight In3 lanes; U410 / R310 / U301 GND vias; router routes replayed as
+  drawn copper (`tools/replay/*.json`: PWM_H2, U304's GND, HV_ENABLE from U303 and U304); `tools/plane_vias.py --all`
+  gives all 36 GND pads of the LV area a plane via before routing (kept, user 2026-12-02); chain order leftover ->
+  fixup2 -> hv_cleanup -> fixup. Run 29: DRC 0, parity 0, 5 unconnected (MUX_A0, ADC_SDO1, SDOL1, I_IL2, MID). The LV
+  area round J1 and the ADCs is near capacity: every drawn fix moves the router's misses elsewhere.
+- **Next (user 2026-12-02, option a):** check that an unchanged rerun gives the same board (run 30), then draw the last
+  links as a step after the router, on the routed board, so they no longer change the router's input.
 - **Before ordering, to review:** C410 (U402's decoupler) about 7 mm of 0.2 mm lane from pin 8; R310 / R315
   (PWM pull-downs) at J1 / north of U304 instead of at the driver pins; via-in-pad at R207.1 (IC2) and the router's
   vias in pads (fab_fixes); the long drawn +3V3 lane on In3 (x 640.3 / y 91.5).

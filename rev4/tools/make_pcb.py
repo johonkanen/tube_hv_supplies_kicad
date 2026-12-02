@@ -72,7 +72,9 @@ PADS = {
     "J102": ("F", {"1": (595.0, 45.0), "2": (607.0, 45.0)}),       # RAW_SS1 / GND_PRE1 (W02)
     "J103": ("F", {"1": (573.5, 45.0), "2": (585.5, 45.0)}),       # RAW_SS2 / GND_PRE2 (W03)
     "J201": ("F", {"1": (588.0, 121.0), "2": (576.0, 121.0)}),     # V_ANODE / GND_PWR (W04)
-    "J1": ("F", {"1": (566.37, 108.86), "40": (565.10, 84.73)}),   # facing the control board's J11
+    # facing the control board's J11: same chassis y as its pin 1 (549.635, 110.17; it moved +1.31 mm in 065833f,
+    # coordinating session 2026-11-30), x kept (the shroud stays 1.2 mm inside the west edge; 16.735 mm apart)
+    "J1": ("F", {"1": (566.37, 110.17), "40": (565.10, 86.04)}),
     # input: B_P bulk, input inductor, UIN bulk between the high-side collectors, UIN film
     "C101": ("F", {"1": (627.25, 47.5), "2": (634.75, 47.5)}),
     # C102 / C104 1.7-1.95 mm west of the stage-0 spots and C102 1 mm rearward, C105 4 mm rearward (2026-11-28):
@@ -520,6 +522,26 @@ def courtyard_box(f, side):
     x0, y0 = cpos(pcbnew.VECTOR2I(bb.GetLeft(), bb.GetTop()))
     x1, y1 = cpos(pcbnew.VECTOR2I(bb.GetRight(), bb.GetBottom()))
     return x0, y0, x1, y1
+
+
+def j1_shroud(f):
+    """J1's courtyard / fab outline = the shroud of the 1.27 x 1.27 mm box header to be fitted (coordinating session,
+    2026-11-30, from LCSC maker drawings of hanxia JN1.27-2xNP / XFCN BH127V, not verified here): 5.0 mm wide,
+    (20 x 1.27 + 6.3) = 31.75 mm long, centred on the pin field, no pegs. The stock courtyard moves to Cmts.User."""
+    xs = [pcbnew.ToMM(p.GetPosition().x) + OX for p in f.Pads()]
+    ys = [pcbnew.ToMM(p.GetPosition().y) + OY for p in f.Pads()]
+    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    for g in f.GraphicalItems():
+        if g.GetLayer() == pcbnew.F_CrtYd:
+            g.SetLayer(pcbnew.Cmts_User)
+    for layer, w in ((pcbnew.F_CrtYd, 0.05), (pcbnew.F_Fab, 0.1)):
+        r = pcbnew.PCB_SHAPE(f)
+        r.SetShape(pcbnew.SHAPE_T_RECT)
+        r.SetStart(pt(cx - 2.5, cy - 31.75 / 2))
+        r.SetEnd(pt(cx + 2.5, cy + 31.75 / 2))
+        r.SetLayer(layer)
+        r.SetWidth(mm(w))
+        f.Add(r)
 
 
 def place_kelvin(f, shf, pnum, d, along):
@@ -1037,6 +1059,7 @@ def main():
         place_at(fps[ref], side, x, y, rot)
     for ref, (sh, pnum, d, along) in KELVIN.items():
         place_kelvin(fps[ref], fps[sh], pnum, d, along)
+    j1_shroud(fps["J1"])
     for ref in PACKED:                          # park the packed parts off the board first
         place_at(fps[ref], "B", 700, 100, 0)
     missing = []
